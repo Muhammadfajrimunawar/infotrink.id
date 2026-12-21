@@ -14,7 +14,10 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(160deg, #0b192c 0%, #10375c 40%, #1d5d9b 75%, #2b7bba 100%);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(96, 184, 255, 0.35), transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(6, 24, 54, 0.55), transparent 50%),
+        linear-gradient(155deg, #091629 0%, #0e3460 46%, #185a9d 100%);
       background-attachment: fixed;
       color: #ffffff;
       display: flex;
@@ -22,16 +25,15 @@
       padding: 36px 20px 48px;
     }
 
-    .container {
+    .wrap {
       width: 100%;
-      max-width: 480px;
+      max-width: 460px;
       display: flex;
       flex-direction: column;
       align-items: center;
       position: relative;
     }
 
-    /* Tombol Share Pojok Kanan Atas */
     .share-btn {
       position: absolute;
       top: 0;
@@ -52,26 +54,30 @@
     }
 
     .share-btn:hover {
-      background-color: rgba(255, 255, 255, 0.28);
+      background-color: rgba(255, 255, 255, 0.26);
       transform: scale(1.05);
     }
 
-    /* Profil */
+    .avatar-ring {
+      padding: 4px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      margin-top: 14px;
+      margin-bottom: 18px;
+    }
+
     .avatar {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
+      width: 92px;
+      height: 92px;
+      border-radius: 999px;
       background-color: #ffffff;
-      color: #0f3057;
+      color: #0d2e56;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 800;
       letter-spacing: 0.04em;
-      border: 3px solid rgba(255, 255, 255, 0.4);
-      margin-top: 16px;
-      margin-bottom: 18px;
       object-fit: cover;
     }
 
@@ -84,28 +90,27 @@
     }
 
     .bio {
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.85);
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.84);
       text-align: center;
       line-height: 1.5;
+      max-width: 330px;
       margin-bottom: 22px;
-      max-width: 340px;
     }
 
-    /* Baris Ikon Media Sosial */
     .socials {
       display: flex;
       justify-content: center;
-      gap: 14px;
-      margin-bottom: 32px;
+      gap: 12px;
+      margin-bottom: 34px;
     }
 
     .social-icon {
       width: 42px;
       height: 42px;
-      border-radius: 50%;
+      border-radius: 14px;
       background-color: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       color: #ffffff;
       display: flex;
       align-items: center;
@@ -118,91 +123,70 @@
 
     .social-icon:hover {
       background-color: #ffffff;
-      color: #0f3057;
+      color: #0d2e56;
       transform: translateY(-2px);
     }
 
-    /* Tumpukan Tombol Link (Murni Teks Tanpa Ikon) */
     .links {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-bottom: 40px;
+      gap: 16px;
+      margin-bottom: 44px;
     }
 
-    .link-btn {
+    /* Variasi 1: Pill utama solid putih dengan aksen garis luar offset */
+    .btn-infotrink {
+      position: relative;
       width: 100%;
-      min-height: 58px;
-      padding: 16px 24px;
+      padding: 18px 24px;
+      border-radius: 999px;
+      background-color: #ffffff;
+      color: #0b2647;
       text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
       text-align: center;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 2px solid #ffffff;
+      outline: 1.5px solid rgba(255, 255, 255, 0.45);
+      outline-offset: 4px;
+      transition: transform 0.18s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-infotrink:hover {
+      transform: translateY(-2px);
+      background-color: #eaf3fc;
+    }
+
+    /* Variasi 2: Squircle kaca dengan bingkai ganda tipis */
+    .btn-wa {
+      position: relative;
+      width: 100%;
+      padding: 18px 24px;
+      border-radius: 24px;
+      background-color: rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       transition: transform 0.18s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
-    .link-btn:hover {
+    .btn-wa:hover {
       transform: translateY(-2px);
-    }
-
-    .link-btn .title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .link-btn .subtitle {
-      font-size: 12px;
-      font-weight: 400;
-      margin-top: 2px;
-      opacity: 0.8;
-    }
-
-    /* Variasi 1: Tombol Utama Solid Putih */
-    .btn-primary {
       background-color: #ffffff;
-      color: #0f3057;
-      border-radius: 999px;
-      border: 2px solid #ffffff;
-    }
-
-    .btn-primary:hover {
-      background-color: #e6f0fa;
-    }
-
-    /* Variasi 2: Tombol Kaca Transparan (Frosted Glass) */
-    .btn-glass {
-      background-color: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-
-    .btn-glass:hover {
-      background-color: rgba(255, 255, 255, 0.26);
+      color: #0b2647;
       border-color: #ffffff;
     }
 
-    /* Variasi 3: Tombol Outline Tegas */
-    .btn-outline {
-      background-color: transparent;
-      color: #ffffff;
-      border-radius: 999px;
-      border: 2px solid rgba(255, 255, 255, 0.75);
-    }
-
-    .btn-outline:hover {
-      background-color: #ffffff;
-      color: #0f3057;
-      border-color: #ffffff;
-    }
-
-    /* Footer */
     .footer {
       font-size: 12px;
       color: rgba(255, 255, 255, 0.65);
@@ -211,18 +195,17 @@
       margin-top: auto;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
       background-color: #ffffff;
-      color: #0f3057;
+      color: #0b2647;
       padding: 10px 22px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
@@ -236,16 +219,15 @@
       body {
         padding-top: 56px;
       }
-      .container {
-        max-width: 520px;
+      .wrap {
+        max-width: 500px;
       }
     }
   </style>
 </head>
 <body>
 
-  <main class="container">
-    <!-- Tombol Share (Kanan Atas Saja) -->
+  <main class="wrap">
     <button class="share-btn" id="shareBtn" type="button" aria-label="Salin tautan">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
@@ -254,14 +236,13 @@
       </svg>
     </button>
 
-    <!-- Avatar -->
-    <div class="avatar">MF</div>
+    <div class="avatar-ring">
+      <div class="avatar">MF</div>
+    </div>
 
-    <!-- Nama & Bio -->
     <h1>Muhammad Fajri Munawar</h1>
     <p class="bio">Human Resources Management &amp; Digital Media</p>
 
-    <!-- Baris Ikon Sosial: IG, TikTok, YouTube, X, Email -->
     <nav class="socials" aria-label="Media sosial">
       <!-- Instagram -->
       <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram" title="Instagram">
@@ -303,20 +284,9 @@
       </a>
     </nav>
 
-    <!-- Daftar Tombol (Tanpa Logo / Ikon) -->
     <section class="links">
-      <a href="https://infotrink.online" target="_blank" rel="noopener noreferrer" class="link-btn btn-primary">
-        <span class="title">INFOTRINK</span>
-      </a>
-
-      <a href="https://infotrink.online" target="_blank" rel="noopener noreferrer" class="link-btn btn-glass">
-        <span class="title">Portofolio &amp; Arsip</span>
-        <span class="subtitle">Dokumentasi karya</span>
-      </a>
-
-      <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="link-btn btn-outline">
-        <span class="title">WhatsApp Bisnis</span>
-      </a>
+      <a href="https://infotrink.online" target="_blank" rel="noopener noreferrer" class="btn-infotrink">INFOTRINK</a>
+      <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="btn-wa">WhatsApp Bisnis</a>
     </section>
 
     <footer class="footer">
