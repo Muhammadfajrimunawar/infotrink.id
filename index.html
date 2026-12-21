@@ -13,42 +13,81 @@
     }
 
     html, body {
-      width: 100%;
-      height: 100dvh;
-      overflow: hidden;
+      min-height: 100dvh;
+      background: #0b1b33;
+      color: #ffffff;
     }
 
     body {
-      background: linear-gradient(180deg, #0c2340 0%, #14467c 52%, #1f6fb2 100%);
-      color: #ffffff;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 20px;
+      background: linear-gradient(180deg, #0a192f 0%, #113966 48%, #0c223f 100%);
     }
 
-    .linktree {
+    .page {
       width: 100%;
-      max-width: 420px;
-      height: 100%;
-      max-height: 760px;
+      max-width: 460px;
+      min-height: 100dvh;
+      position: relative;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      position: relative;
-      padding: 8px 0;
+      padding: 0 20px 24px;
+      overflow: hidden;
     }
 
+    /* Hero Portrait / Gradasi Biru Menyatu ke Bawah */
+    .hero {
+      position: relative;
+      margin: 0 -20px;
+      height: 270px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(86, 173, 255, 0.42), transparent 62%),
+        linear-gradient(180deg, #174b85 0%, #0f2f57 62%, rgba(12, 34, 63, 0) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 12px;
+    }
+
+    /* Jika ingin pakai foto seperti referensi, ganti .hero-avatar jadi <img class="hero-photo" src="foto.jpg"> */
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+    }
+
+    .hero-mark {
+      position: relative;
+      z-index: 1;
+      width: 92px;
+      height: 92px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    /* Tombol Share Kanan Atas (Kiri Atas Dikosongkan) */
     .share-btn {
       position: absolute;
-      top: 6px;
-      right: 0;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.14);
+      top: 16px;
+      right: 16px;
+      z-index: 3;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(9, 23, 44, 0.45);
       color: #ffffff;
       display: flex;
       align-items: center;
@@ -57,128 +96,111 @@
     }
 
     .share-btn:hover {
-      background: rgba(255, 255, 255, 0.26);
-    }
-
-    .header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: 28px;
-      text-align: center;
-    }
-
-    .avatar {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
       background: #ffffff;
-      color: #0e2d52;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      margin-bottom: 14px;
+      color: #0b1b33;
+    }
+
+    /* Identitas */
+    .identity {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-top: -6px;
     }
 
     h1 {
-      font-size: 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
       font-weight: 700;
-      letter-spacing: -0.015em;
-      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+      margin-bottom: 5px;
     }
 
     .bio {
-      font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.86);
-      line-height: 1.4;
-      max-width: 320px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.45;
     }
 
+    /* Ikon Sosial */
     .socials {
       display: flex;
-      align-items: center;
       justify-content: center;
-      gap: 14px;
-      margin: 18px 0 22px;
+      gap: 12px;
+      margin: 18px 0 24px;
     }
 
-    .social-link {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
+    .social-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      background: rgba(255, 255, 255, 0.12);
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .social-link:hover {
+    .social-icon:hover {
       background: #ffffff;
-      color: #0e2d52;
+      color: #0b1b33;
     }
 
+    /* Tombol Tanpa Ikon (Bentuk Bervariasi) */
     .links {
-      width: 100%;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      margin-bottom: auto;
     }
 
     .btn {
       width: 100%;
-      min-height: 56px;
-      padding: 15px 22px;
+      min-height: 58px;
+      padding: 16px 22px;
       text-decoration: none;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+      letter-spacing: 0.06em;
+      text-align: center;
     }
 
-    .btn:active {
-      transform: scale(0.99);
-    }
-
-    /* Variasi 1: Pill solid putih (khas Linktree utama) */
     .btn-infotrink {
       border-radius: 999px;
       background: #ffffff;
-      color: #0c2340;
-      letter-spacing: 0.08em;
+      color: #0b1b33;
+      text-transform: uppercase;
     }
 
     .btn-infotrink:hover {
-      background: #e8f2fc;
+      background: #dceeff;
     }
 
-    /* Variasi 2: Rounded-rect kaca tipis beraksen garis */
     .btn-wa {
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.11);
       color: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
     }
 
     .btn-wa:hover {
       background: #ffffff;
-      color: #0c2340;
+      color: #0b1b33;
       border-color: #ffffff;
     }
 
     .footer {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.7);
-      padding-bottom: 6px;
+      margin-top: auto;
+      padding-top: 20px;
+      text-align: center;
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
     }
 
     .toast {
@@ -187,10 +209,10 @@
       left: 50%;
       transform: translateX(-50%);
       background: #ffffff;
-      color: #0c2340;
+      color: #0b1b33;
       padding: 9px 18px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
@@ -204,52 +226,66 @@
 </head>
 <body>
 
-  <main class="linktree">
-    <button class="share-btn" id="shareBtn" type="button" aria-label="Salin tautan">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
-        <polyline points="16 6 12 2 8 6"/>
-        <line x1="12" y1="2" x2="12" y2="15"/>
-      </svg>
-    </button>
+  <main class="page">
+    <header class="hero">
+      <button class="share-btn" id="shareBtn" type="button" aria-label="Salin tautan">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+          <polyline points="16 6 12 2 8 6"/>
+          <line x1="12" y1="2" x2="12" y2="15"/>
+        </svg>
+      </button>
 
-    <div class="header">
-      <div class="avatar">MF</div>
+      <!-- Opsional: aktifkan <img> di bawah jika ingin foto menyatu ke gradasi -->
+      <!-- <img src="foto.jpg" alt="Muhammad Fajri Munawar" class="hero-photo"> -->
+      <div class="hero-mark">MF</div>
+    </header>
+
+    <section class="identity">
       <h1>Muhammad Fajri Munawar</h1>
       <p class="bio">Human Resources Management &amp; Digital Media</p>
 
       <nav class="socials" aria-label="Media sosial">
-        <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+        <!-- Instagram -->
+        <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
           </svg>
         </a>
-        <a href="https://tiktok.com/@username" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="TikTok">
+
+        <!-- TikTok -->
+        <a href="https://tiktok.com/@username" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="TikTok">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
           </svg>
         </a>
-        <a href="https://youtube.com/@username" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+
+        <!-- YouTube -->
+        <a href="https://youtube.com/@username" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="5" width="20" height="14" rx="4"/>
             <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/>
           </svg>
         </a>
-        <a href="https://x.com/username" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X">
+
+        <!-- X -->
+        <a href="https://x.com/username" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="X">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
           </svg>
         </a>
-        <a href="mailto:email@example.com" class="social-link" aria-label="Email">
+
+        <!-- Email -->
+        <a href="mailto:email@example.com" class="social-icon" aria-label="Email">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
             <polyline points="22,6 12,13 2,6"/>
           </svg>
         </a>
       </nav>
-    </div>
+    </section>
 
     <section class="links">
       <a href="https://infotrink.online" target="_blank" rel="noopener noreferrer" class="btn btn-infotrink">INFOTRINK</a>
