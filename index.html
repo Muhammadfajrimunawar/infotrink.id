@@ -197,7 +197,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      mix-blend-mode: multiply; /* Hilangkan background putih logo */
+      mix-blend-mode: multiply;
       filter: drop-shadow(0 12px 24px rgba(0, 102, 255, 0.28));
     }
 
@@ -272,23 +272,23 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 6.5cqh 5cqw 3cqh;
+      padding: 6.2cqh 4.5cqw 3cqh;
     }
 
     /* ==========================================
        2. HALAMAN UTAMA
     ========================================== */
     .brand-top-logo {
-      width: 68cqw;
-      max-height: 12cqh;
+      width: 82cqw;
+      max-height: 13.5cqh;
       object-fit: contain;
-      margin-top: 0.8cqh;
-      mix-blend-mode: multiply; /* Hilangkan background putih logo */
-      filter: drop-shadow(0 4px 10px rgba(0, 71, 225, 0.14));
+      margin-top: 0.4cqh;
+      mix-blend-mode: screen;
+      filter: contrast(1.15) saturate(1.25) drop-shadow(0 4px 10px rgba(0, 71, 225, 0.16));
     }
 
     .profile-name {
-      margin-top: 1.4cqh;
+      margin-top: 1cqh;
       font-size: 8.2cqw;
       font-weight: 800;
       color: var(--text-dark);
@@ -298,7 +298,7 @@
     }
 
     .profile-subtitle {
-      margin-top: 0.7cqh;
+      margin-top: 0.6cqh;
       font-size: 3.7cqw;
       font-weight: 600;
       color: var(--text-muted);
@@ -310,7 +310,7 @@
       position: relative;
       width: 100%;
       flex: 1;
-      margin-top: 1cqh;
+      margin-top: 0.8cqh;
     }
 
     .polaroid {
@@ -337,19 +337,19 @@
       background: #e2e8f0;
     }
 
-    .p-1 { width: 44cqw; top: 1.5cqh; left: 3cqw; transform: rotate(-6deg); z-index: 3; }
+    .p-1 { width: 44cqw; top: 1.2cqh; left: 3cqw; transform: rotate(-6deg); z-index: 3; }
     .p-1:hover { transform: rotate(-2deg) scale(1.06); }
 
-    .p-2 { width: 40cqw; top: 13cqh; right: 1cqw; transform: rotate(22deg); z-index: 4; }
+    .p-2 { width: 40cqw; top: 12.2cqh; right: 1cqw; transform: rotate(22deg); z-index: 4; }
     .p-2:hover { transform: rotate(10deg) scale(1.06); }
 
-    .p-3 { width: 34cqw; top: 30.5cqh; left: 2cqw; transform: rotate(-6deg); z-index: 3; }
+    .p-3 { width: 34cqw; top: 29.8cqh; left: 2cqw; transform: rotate(-6deg); z-index: 3; }
     .p-3:hover { transform: rotate(-1deg) scale(1.07); }
 
-    .p-4 { width: 31cqw; top: 38.5cqh; right: 3cqw; transform: rotate(11deg); z-index: 3; }
+    .p-4 { width: 31cqw; top: 37.8cqh; right: 3cqw; transform: rotate(11deg); z-index: 3; }
     .p-4:hover { transform: rotate(4deg) scale(1.07); }
 
-    .p-5 { width: 21cqw; top: 47.5cqh; left: 23cqw; padding: 1.2cqw 1.2cqw 2.4cqw; transform: rotate(-18deg); z-index: 5; }
+    .p-5 { width: 21cqw; top: 46.8cqh; left: 23cqw; padding: 1.2cqw 1.2cqw 2.4cqw; transform: rotate(-18deg); z-index: 5; }
     .p-5:hover { transform: rotate(-4deg) scale(1.12); }
 
     .scroll-hint {
@@ -436,6 +436,13 @@
       border-radius: 3.8cqw;
     }
 
+    .app-icon-raw {
+      border-radius: 0;
+      overflow: visible;
+      background: transparent;
+      box-shadow: none;
+    }
+
     .app-icon-box img {
       width: 100%;
       height: 100%;
@@ -443,7 +450,11 @@
       display: block;
     }
 
-    /* Untuk ikon yang ada margin putih di pinggir */
+    .app-icon-raw img {
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
     .app-icon-box.icon-contain img {
       object-fit: contain;
       padding: 12%;
@@ -529,7 +540,6 @@
       font-weight: 500;
     }
 
-    /* Cegah drag & seleksi gambar */
     img {
       -webkit-user-drag: none;
       user-select: none;
@@ -553,32 +563,28 @@
       <header class="status-bar">
         <span id="clockTime">--:--</span>
         <div class="status-icons">
-          <!-- WiFi -->
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 18.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-4.24-2.83a6 6 0 0 1 8.48 0l-1.41 1.41a4 4 0 0 0-5.66 0l-1.41-1.41zm-3.54-3.53a11 11 0 0 1 15.56 0l-1.42 1.41a9 9 0 0 0-12.72 0l-1.42-1.41zm-3.53-3.54a16 16 0 0 1 22.62 0l-1.41 1.42a14 14 0 0 0-19.8 0L.69 8.6z"/>
           </svg>
-          <!-- Sinyal -->
           <svg viewBox="0 0 20 16" fill="currentColor">
             <rect x="1" y="11" width="3" height="4" rx="0.8"/>
             <rect x="6" y="8" width="3" height="7" rx="0.8"/>
             <rect x="11" y="5" width="3" height="10" rx="0.8"/>
             <rect x="16" y="1" width="3" height="14" rx="0.8"/>
           </svg>
-          <!-- Baterai Dinamis -->
           <div class="battery-wrap" title="Status Baterai Perangkat">
             <span class="battery-text" id="batteryPercent">100%</span>
             <svg viewBox="0 0 28 14" fill="none">
               <rect x="1" y="1.5" width="22" height="11" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
               <rect id="batteryLevel" x="3" y="3.5" width="18" height="7" rx="1.2" fill="currentColor"/>
               <path d="M25 5v4a1.5 1.5 0 0 0 0-4z" fill="currentColor"/>
-              <!-- Ikon Petir Saat Di-Charge -->
               <path id="chargingBolt" d="M13 3L9 7.8h2.8L10.8 11l4.2-4.8h-2.8L13 3z" fill="#16a34a" style="display:none;"/>
             </svg>
           </div>
         </div>
       </header>
 
-      <!-- 1. TAMPILAN AWAL / LOADING (HANYA LOGO + SELAMAT DATANG) -->
+      <!-- 1. TAMPILAN AWAL / LOADING -->
       <section class="splash-screen" id="splashScreen">
         <div class="splash-aura"></div>
         <div class="logo-stage">
@@ -616,7 +622,6 @@
             </div>
           </div>
 
-          <!-- Tombol/Petunjuk Scroll ke Bawah -->
           <div class="scroll-hint" onclick="scrollToApps()">
             <span>Scroll ke bawah</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -628,8 +633,6 @@
         <!-- 3. HALAMAN MENU APLIKASI / SOSMED -->
         <section class="page-section apps-page" id="appsPage">
           <div class="apps-container">
-
-            <!-- Baris 1: YouTube & Infotrink -->
             <div class="apps-row apps-row-top">
               <a href="https://youtube.com" target="_blank" rel="noopener" class="app-item">
                 <div class="app-icon-box icon-contain">
@@ -639,14 +642,13 @@
               </a>
 
               <a href="#" target="_blank" rel="noopener" class="app-item">
-                <div class="app-icon-box">
+                <div class="app-icon-box app-icon-raw">
                   <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Infotrink" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">Infotrink</span>
               </a>
             </div>
 
-            <!-- Baris 2: TikTok, Facebook, Discord -->
             <div class="apps-row">
               <a href="https://tiktok.com" target="_blank" rel="noopener" class="app-item">
                 <div class="app-icon-box">
@@ -670,7 +672,6 @@
               </a>
             </div>
 
-            <!-- Baris 3: WhatsApp, WeChat, Instagram -->
             <div class="apps-row">
               <a href="https://whatsapp.com" target="_blank" rel="noopener" class="app-item">
                 <div class="app-icon-box app-icon-square">
@@ -694,7 +695,6 @@
               </a>
             </div>
 
-            <!-- Baris 4: Threads, X, Gmail -->
             <div class="apps-row">
               <a href="https://threads.net" target="_blank" rel="noopener" class="app-item">
                 <div class="app-icon-box">
@@ -717,7 +717,6 @@
                 <span class="app-label">Gmail</span>
               </a>
             </div>
-
           </div>
 
           <div class="scroll-top-hint" onclick="scrollToHome()">
@@ -742,7 +741,6 @@
   </main>
 
   <script>
-    // 1. Transisi Loading Awal ke Halaman Utama
     window.addEventListener('DOMContentLoaded', () => {
       const splash = document.getElementById('splashScreen');
       setTimeout(() => {
@@ -754,7 +752,6 @@
       initBattery();
     });
 
-    // 2. Jam Otomatis Sesuai Lokasi / Zona Waktu Perangkat Pengguna
     function updateClock() {
       const clockEl = document.getElementById('clockTime');
       const now = new Date();
@@ -763,7 +760,6 @@
       clockEl.textContent = `${hours}:${minutes}`;
     }
 
-    // 3. Baterai Otomatis Mengikuti Perangkat (HP / Laptop / PC / Tablet)
     function initBattery() {
       const batteryLevel = document.getElementById('batteryLevel');
       const batteryPercent = document.getElementById('batteryPercent');
@@ -777,15 +773,14 @@
         batteryLevel.setAttribute('width', currentWidth);
         batteryPercent.textContent = `${level}%`;
 
-        // Warna indikator baterai dinamis
         if (battery.charging) {
-          batteryLevel.setAttribute('fill', '#16a34a'); // Hijau saat charging
+          batteryLevel.setAttribute('fill', '#16a34a');
           chargingBolt.style.display = 'block';
         } else if (level <= 20) {
-          batteryLevel.setAttribute('fill', '#dc2626'); // Merah saat lemah
+          batteryLevel.setAttribute('fill', '#dc2626');
           chargingBolt.style.display = 'none';
         } else {
-          batteryLevel.setAttribute('fill', 'currentColor'); // Normal
+          batteryLevel.setAttribute('fill', 'currentColor');
           chargingBolt.style.display = 'none';
         }
       }
@@ -801,7 +796,6 @@
       }
     }
 
-    // 4. Navigasi Scroll Halus antara Halaman Utama & Halaman Aplikasi
     function scrollToApps() {
       document.getElementById('appsPage').scrollIntoView({ behavior: 'smooth' });
     }
@@ -809,7 +803,6 @@
       document.getElementById('homePage').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // 5. Modal Zoom Foto Polaroid
     const photoModal = document.getElementById('photoModal');
     const modalImg = document.getElementById('modalImg');
 
