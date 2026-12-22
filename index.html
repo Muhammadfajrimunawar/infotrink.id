@@ -132,6 +132,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      padding: 8cqh 6cqw;
       background: url('background.png') center / cover no-repeat,
                   linear-gradient(160deg, #d7e7f9 0%, #eff5fd 50%, #cfe2f6 100%);
       transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
@@ -149,22 +150,24 @@
     /* Aura Cahaya Lembut (Bukan Garis/Lingkaran) */
     .splash-aura {
       position: absolute;
-      width: 68cqw;
-      height: 68cqw;
+      width: 78cqw;
+      height: 78cqw;
       background: radial-gradient(circle, rgba(0, 102, 255, 0.22) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 72%);
-      filter: blur(22px);
+      filter: blur(24px);
       animation: auraBreathe 3.2s ease-in-out infinite;
       pointer-events: none;
     }
 
     .logo-stage {
       position: relative;
-      width: 44cqw;
-      height: 44cqw;
+      width: 58cqw;
+      max-width: 280px;
+      max-height: 36cqh;
+      aspect-ratio: 1 / 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      overflow: visible;
       border-radius: 22%;
       opacity: 0;
       filter: blur(12px);
@@ -202,12 +205,13 @@
     }
 
     .welcome-text {
-      margin-top: 3.6cqh;
-      font-size: 5.6cqw;
+      margin-top: 4.8cqh;
+      font-size: 5.8cqw;
       font-weight: 800;
       color: var(--text-dark);
       letter-spacing: 0.18em;
       text-transform: capitalize;
+      text-align: center;
       opacity: 0;
       filter: blur(8px);
       transform: translateY(14px);
