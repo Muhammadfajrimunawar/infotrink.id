@@ -16,7 +16,7 @@
       --primary-blue: #0066ff;
       --logo-blue: #0047e1;
       --text-dark: #111827;
-      --text-muted: #94a3b8;
+      --text-muted: #64748b;
     }
 
     * {
@@ -38,23 +38,22 @@
     }
 
     /* ==========================================
-       BINGKAI HP (RAPI DI HP, LAPTOP & PC)
+       WADAH ADAPTIF (HP / TABLET / ROTASI / PC)
     ========================================== */
     .phone-wrapper {
       position: relative;
-      height: min(840px, 94dvh);
-      aspect-ratio: 9 / 19;
-      max-width: 94vw;
+      width: min(440px, 95vw);
+      height: min(860px, 95dvh);
       background: var(--phone-bezel);
-      border-radius: clamp(34px, 5vh, 48px);
-      padding: clamp(10px, 1.4vh, 14px);
+      border-radius: clamp(28px, 4.5vh, 46px);
+      padding: clamp(9px, 1.3vh, 14px);
       box-shadow:
-        0 28px 65px -15px rgba(15, 23, 42, 0.32),
+        0 28px 65px -15px rgba(15, 23, 42, 0.28),
         0 0 0 1px rgba(255, 255, 255, 0.15) inset;
       display: flex;
+      transition: width 0.3s ease, height 0.3s ease, border-radius 0.3s ease, padding 0.3s ease;
     }
 
-    /* Tombol Power Samping */
     .phone-wrapper::after {
       content: '';
       position: absolute;
@@ -66,31 +65,30 @@
       border-radius: 0 4px 4px 0;
     }
 
-    /* Layar Bagian Dalam + Background HP */
     .phone-screen {
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: clamp(26px, 4vh, 36px);
+      border-radius: clamp(22px, 3.6vh, 36px);
       overflow: hidden;
       background: url('background.png') center / cover no-repeat,
                   linear-gradient(160deg, #d7e7f9 0%, #edf4fc 45%, #c9dff6 100%);
       container-type: size;
     }
 
-    /* Status Bar (Jam, WiFi, Sinyal, Baterai Dinamis) */
+    /* Status Bar */
     .status-bar {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
       z-index: 30;
-      height: 6cqh;
-      padding: 1.8cqh 6cqw 0;
+      height: 52px;
+      padding: 12px 22px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 3.3cqw;
+      font-size: 13px;
       font-weight: 600;
       color: #1e293b;
       pointer-events: none;
@@ -99,11 +97,11 @@
     .status-icons {
       display: flex;
       align-items: center;
-      gap: 1.6cqw;
+      gap: 7px;
     }
 
     .status-icons svg {
-      height: 3cqw;
+      height: 13px;
       width: auto;
       display: block;
     }
@@ -111,18 +109,17 @@
     .battery-wrap {
       display: flex;
       align-items: center;
-      gap: 0.8cqw;
+      gap: 4px;
     }
 
     .battery-text {
-      font-size: 2.5cqw;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
     /* ==========================================
        1. LOADING / SPLASH SCREEN
-          (2 Gambar Tanpa Delay Muncul + Ketik)
     ========================================== */
     .splash-screen {
       position: absolute;
@@ -132,7 +129,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 8cqh 6cqw;
+      padding: 48px 24px;
       cursor: pointer;
       background:
         linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(232, 241, 252, 0.98) 60%, rgba(210, 227, 247, 1) 100%);
@@ -152,26 +149,22 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.8cqh;
+      gap: 16px;
       width: 100%;
     }
 
     .logo-stage {
       position: relative;
-      width: 44cqw;
-      max-width: 210px;
-      max-height: 22cqh;
+      width: clamp(130px, 28vw, 220px);
       aspect-ratio: 1 / 1;
-      padding: 1.6cqw;
+      padding: 10px;
       border-radius: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transform: translateY(0) scale(1);
       animation:
         executiveEntrance 0.65s cubic-bezier(0.16, 1, 0.3, 1) both,
         executiveHold 2.8s ease-in-out 0.65s infinite;
-      will-change: transform;
     }
 
     .jri-logo-img {
@@ -180,30 +173,13 @@
       object-fit: contain;
       background: transparent !important;
       mix-blend-mode: multiply;
-      box-shadow: none !important;
       filter: contrast(1.04) saturate(1.06) drop-shadow(0 8px 16px rgba(0, 71, 225, 0.14));
     }
 
-    .splash-secondary-logo {
-      width: 72cqw;
-      max-width: 290px;
-      max-height: 10.5cqh;
-      object-fit: contain;
-      background: transparent !important;
-      mix-blend-mode: normal;
-      box-shadow: none !important;
-      filter: contrast(1.08) saturate(1.15);
-      transform: translateY(0) scale(1);
-      animation:
-        executiveEntrance 0.65s cubic-bezier(0.16, 1, 0.3, 1) both,
-        executiveHold 2.8s ease-in-out 0.65s infinite;
-      will-change: transform;
-    }
-
     .welcome-text {
-      margin-top: 3.6cqh;
+      margin-top: 24px;
       min-height: 1.4em;
-      font-size: 4.7cqw;
+      font-size: clamp(16px, 2.6vw, 26px);
       font-weight: 800;
       color: #0f172a;
       text-transform: uppercase;
@@ -229,25 +205,17 @@
     }
 
     @keyframes executiveEntrance {
-      0% {
-        transform: translateY(14px) scale(0.96);
-      }
-      100% {
-        transform: translateY(0) scale(1);
-      }
+      0% { transform: translateY(14px) scale(0.96); }
+      100% { transform: translateY(0) scale(1); }
     }
 
     @keyframes executiveHold {
-      0%, 100% {
-        transform: translateY(0) scale(1);
-      }
-      50% {
-        transform: translateY(-2.5px) scale(1.015);
-      }
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-2.5px) scale(1.015); }
     }
 
     /* ==========================================
-       AREA SCROLL DALAM LAYAR HP
+       AREA SCROLL UTAMA
     ========================================== */
     .screen-scroll {
       position: relative;
@@ -266,6 +234,7 @@
 
     .page-section {
       width: 100%;
+      min-height: 100%;
       height: 100%;
       scroll-snap-align: start;
       scroll-snap-stop: always;
@@ -273,46 +242,52 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 5.8cqh 3.5cqw 3cqh;
+      padding: 58px 20px 44px;
     }
 
     /* ==========================================
-       2. HALAMAN UTAMA
+       2. HALAMAN UTAMA (PORTRAIT / HP)
     ========================================== */
+    .brand-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      width: 100%;
+    }
+
     .brand-top-logo {
-      width: 94cqw;
-      max-width: 420px;
+      width: min(340px, 88%);
+      max-height: 110px;
       height: auto;
-      max-height: 18.5cqh;
       flex-shrink: 0;
       object-fit: contain;
-      margin-top: 0.2cqh;
+      margin-top: 2px;
       background: transparent !important;
       mix-blend-mode: normal;
-      box-shadow: none !important;
       filter: contrast(1.08) saturate(1.15);
     }
 
     .profile-name {
-      margin-top: 0.35cqh;
-      padding-bottom: 0.15cqh;
+      margin-top: 4px;
+      padding-bottom: 2px;
       flex-shrink: 0;
-      font-size: 8.2cqw;
+      font-size: clamp(28px, 7.2vw, 42px);
       font-weight: 800;
       color: var(--text-dark);
       letter-spacing: -0.02em;
       text-align: center;
-      line-height: 1.02;
+      line-height: 1.05;
     }
 
     .profile-subtitle {
-      margin-top: 0.3cqh;
+      margin-top: 4px;
       flex-shrink: 0;
-      font-size: 3.6cqw;
+      font-size: clamp(13px, 3.4vw, 17px);
       font-weight: 600;
       color: var(--text-muted);
       text-align: center;
-      line-height: 1.15;
+      line-height: 1.2;
     }
 
     /* Kolase Foto Polaroid */
@@ -320,15 +295,15 @@
       position: relative;
       width: 100%;
       flex: 1;
-      min-height: 0;
-      margin-top: 0.4cqh;
+      min-height: 280px;
+      margin-top: 8px;
     }
 
     .polaroid {
       position: absolute;
       background: #ffffff;
-      padding: 1.8cqw 1.8cqw 3.8cqw;
-      border-radius: 2px;
+      padding: 7px 7px 16px;
+      border-radius: 3px;
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08);
       cursor: pointer;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
@@ -348,32 +323,32 @@
       background: #e2e8f0;
     }
 
-    .p-1 { width: 42cqw; top: 2cqh; left: 3cqw; transform: rotate(-6deg); z-index: 3; }
+    .p-1 { width: 42%; top: 2%; left: 3%; transform: rotate(-6deg); z-index: 3; }
     .p-1:hover { transform: rotate(-2deg) scale(1.06); }
 
-    .p-2 { width: 39cqw; top: 11.5cqh; right: 1cqw; transform: rotate(22deg); z-index: 4; }
-    .p-2:hover { transform: rotate(10deg) scale(1.06); }
+    .p-2 { width: 39%; top: 14%; right: 2%; transform: rotate(18deg); z-index: 4; }
+    .p-2:hover { transform: rotate(8deg) scale(1.06); }
 
-    .p-3 { width: 33cqw; top: 27.5cqh; left: 2cqw; transform: rotate(-6deg); z-index: 3; }
+    .p-3 { width: 34%; top: 41%; left: 4%; transform: rotate(-6deg); z-index: 3; }
     .p-3:hover { transform: rotate(-1deg) scale(1.07); }
 
-    .p-4 { width: 30cqw; top: 34.5cqh; right: 3cqw; transform: rotate(11deg); z-index: 3; }
+    .p-4 { width: 31%; top: 53%; right: 5%; transform: rotate(11deg); z-index: 3; }
     .p-4:hover { transform: rotate(4deg) scale(1.07); }
 
-    .p-5 { width: 20.5cqw; top: 43cqh; left: 23cqw; padding: 1.2cqw 1.2cqw 2.4cqw; transform: rotate(-18deg); z-index: 5; }
+    .p-5 { width: 22%; top: 65%; left: 33%; padding: 5px 5px 10px; transform: rotate(-14deg); z-index: 5; }
     .p-5:hover { transform: rotate(-4deg) scale(1.12); }
 
     .scroll-hint {
       position: absolute;
-      bottom: 1.6cqh;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.3cqh;
+      gap: 2px;
       color: #64748b;
-      font-size: 2.7cqw;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       z-index: 15;
@@ -389,15 +364,16 @@
        3. HALAMAN MENU APLIKASI
     ========================================== */
     .apps-page {
-      justify-content: flex-start;
-      padding-top: 12cqh;
+      justify-content: center;
+      padding-top: 72px;
+      padding-bottom: 64px;
     }
 
     .apps-container {
-      width: 84cqw;
+      width: min(760px, 92%);
       display: flex;
       flex-direction: column;
-      gap: 4.5cqh;
+      gap: clamp(24px, 4vh, 42px);
     }
 
     .apps-row {
@@ -405,35 +381,32 @@
       grid-template-columns: repeat(3, 1fr);
       justify-items: center;
       align-items: start;
-      gap: 3cqw;
+      gap: clamp(14px, 3vw, 28px);
     }
 
     .apps-row-top {
       grid-template-columns: repeat(2, 1fr);
-      padding: 0 5cqw;
+      max-width: 72%;
+      margin: 0 auto;
+      width: 100%;
     }
 
     .app-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.1cqh;
+      gap: 8px;
       text-decoration: none;
       color: var(--text-dark);
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .app-item:hover {
-      transform: translateY(-4px) scale(1.06);
-    }
-
-    .app-item:active {
-      transform: scale(0.94);
-    }
+    .app-item:hover { transform: translateY(-4px) scale(1.06); }
+    .app-item:active { transform: scale(0.94); }
 
     .app-icon-box {
-      width: 15.5cqw;
-      height: 15.5cqw;
+      width: clamp(58px, 14vw, 84px);
+      height: clamp(58px, 14vw, 84px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -443,16 +416,8 @@
       box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
     }
 
-    .app-icon-square {
-      border-radius: 3.8cqw;
-    }
-
-    .app-icon-raw {
-      border-radius: 0;
-      overflow: visible;
-      background: transparent;
-      box-shadow: none;
-    }
+    .app-icon-square { border-radius: 24%; }
+    .app-icon-raw { border-radius: 0; overflow: visible; background: transparent; box-shadow: none; }
 
     .app-icon-box img {
       width: 100%;
@@ -461,93 +426,81 @@
       display: block;
     }
 
-    .app-icon-raw img {
-      object-fit: contain;
-      mix-blend-mode: multiply;
-    }
-
-    .app-icon-box.icon-contain img {
-      object-fit: contain;
-      padding: 12%;
-    }
+    .app-icon-raw img { object-fit: contain; mix-blend-mode: multiply; }
+    .app-icon-box.icon-contain img { object-fit: contain; padding: 12%; }
 
     .app-label {
-      font-size: 3.2cqw;
+      font-size: clamp(12px, 2.8vw, 15px);
       font-weight: 600;
       color: #1e293b;
       text-align: center;
     }
 
     .scroll-top-hint {
-      margin-top: auto;
-      margin-bottom: 1cqh;
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
       display: flex;
       align-items: center;
-      gap: 1cqw;
-      font-size: 2.8cqw;
+      gap: 6px;
+      font-size: 12px;
       font-weight: 600;
       color: #64748b;
       cursor: pointer;
-      padding: 1cqh 3.2cqw;
+      padding: 7px 16px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.72);
       backdrop-filter: blur(6px);
       transition: background 0.2s;
     }
 
-    .scroll-top-hint:hover {
-      background: rgba(255, 255, 255, 0.92);
-    }
+    .scroll-top-hint:hover { background: rgba(255, 255, 255, 0.95); }
 
     /* ==========================================
        MODAL ZOOM FOTO
     ========================================== */
     .photo-modal {
-      position: absolute;
+      position: fixed;
       inset: 0;
-      z-index: 40;
-      background: rgba(15, 23, 42, 0.78);
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.8);
       backdrop-filter: blur(6px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 6cqw;
+      padding: 24px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
     }
 
-    .photo-modal.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .photo-modal.open { opacity: 1; pointer-events: auto; }
 
     .photo-modal-card {
       background: #fff;
-      padding: 2.5cqw 2.5cqw 5cqw;
-      border-radius: 5px;
-      width: 82cqw;
+      padding: 12px 12px 24px;
+      border-radius: 6px;
+      width: min(460px, 88vw);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-      transform: scale(0.9);
+      transform: scale(0.92);
       transition: transform 0.25s ease;
     }
 
-    .photo-modal.open .photo-modal-card {
-      transform: scale(1);
-    }
+    .photo-modal.open .photo-modal-card { transform: scale(1); }
 
     .photo-modal-card img {
       width: 100%;
-      max-height: 55cqh;
+      max-height: 68dvh;
       object-fit: cover;
       display: block;
     }
 
     .modal-close-text {
-      margin-top: 2cqh;
+      margin-top: 12px;
       color: #e2e8f0;
-      font-size: 3.2cqw;
+      font-size: 13px;
       font-weight: 500;
     }
 
@@ -557,20 +510,106 @@
       -webkit-user-select: none;
     }
 
-    @media (max-width: 480px) {
+    /* ==========================================
+       MODE PINTAR: TABLET, ROTASI LANDSCAPE & PC
+    ========================================== */
+    @media (min-width: 768px), (orientation: landscape) and (min-height: 500px) {
       .phone-wrapper {
+        width: 100vw;
+        height: 100dvh;
+        max-width: none;
+        border-radius: 0;
+        padding: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .phone-wrapper::after { display: none; }
+
+      .phone-screen {
+        border-radius: 0;
+      }
+
+      .status-bar {
+        padding: 14px 32px 0;
+        font-size: 14px;
+      }
+
+      /* Halaman 1 jadi 2 kolom rapi: Brand kiri, Polaroid kanan */
+      #homePage {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: clamp(24px, 5vw, 72px);
+        padding: 72px clamp(28px, 6vw, 88px) 64px;
+      }
+
+      .brand-header {
+        width: 42%;
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .brand-top-logo {
+        width: min(440px, 100%);
+        max-height: clamp(120px, 22dvh, 210px);
+      }
+
+      .profile-name {
+        font-size: clamp(36px, 5.2vw, 64px);
+        text-align: left;
+        margin-top: 10px;
+      }
+
+      .profile-subtitle {
+        font-size: clamp(15px, 1.8vw, 22px);
+        text-align: left;
+        margin-top: 6px;
+      }
+
+      .polaroid-stage {
+        width: 54%;
+        height: 100%;
+        min-height: 360px;
+        margin-top: 0;
+      }
+
+      .polaroid { padding: 10px 10px 22px; }
+      .p-1 { width: 42%; top: 4%; left: 4%; }
+      .p-2 { width: 38%; top: 10%; right: 4%; }
+      .p-3 { width: 34%; top: 48%; left: 10%; }
+      .p-4 { width: 32%; top: 52%; right: 12%; }
+      .p-5 { width: 22%; top: 34%; left: 41%; }
+
+      /* Halaman 2: grid aplikasi lebih lega */
+      .apps-container {
+        width: min(960px, 86%);
+      }
+
+      .apps-row-top {
+        max-width: 62%;
+      }
+
+      .app-icon-box {
+        width: clamp(68px, 8vw, 98px);
+        height: clamp(68px, 8vw, 98px);
+      }
+    }
+
+    @media (max-width: 480px) and (orientation: portrait) {
+      .phone-wrapper {
+        width: 96vw;
         height: 96dvh;
-        max-width: 96vw;
       }
     }
   </style>
 </head>
 <body>
 
-  <main class="phone-wrapper" aria-label="Tampilan Smartphone Personal Digital Dashboard">
+  <main class="phone-wrapper" aria-label="Tampilan Adaptive Personal Digital Dashboard">
     <div class="phone-screen">
 
-      <!-- Status Bar HP -->
+      <!-- Status Bar -->
       <header class="status-bar">
         <span id="clockTime">--:--</span>
         <div class="status-icons">
@@ -610,10 +649,11 @@
 
         <!-- 2. HALAMAN UTAMA -->
         <section class="page-section" id="homePage">
-          <img class="brand-top-logo" src="2186.png" alt="Logo WNI" draggable="false" oncontextmenu="return false;" />
-
-          <h1 class="profile-name">Jri munawar</h1>
-          <p class="profile-subtitle">Personal Digital Dashboard</p>
+          <div class="brand-header">
+            <img class="brand-top-logo" src="2186.png" alt="Logo WNI" draggable="false" oncontextmenu="return false;" />
+            <h1 class="profile-name">Jri munawar</h1>
+            <p class="profile-subtitle">Personal Digital Dashboard</p>
+          </div>
 
           <!-- Kolase 5 Foto Polaroid -->
           <div class="polaroid-stage">
