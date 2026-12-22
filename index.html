@@ -122,7 +122,7 @@
 
     /* ==========================================
        1. LOADING / SPLASH SCREEN BARU
-          (Logo JRI + Efek Ketik "SELAMAT DATANG")
+          (Logo WNI + Efek Ketik "SELAMAT DATANG")
     ========================================== */
     .splash-screen {
       position: absolute;
@@ -151,10 +151,9 @@
 
     .logo-stage {
       position: relative;
-      width: 58cqw;
-      max-width: 280px;
-      max-height: 36cqh;
-      aspect-ratio: 1 / 1;
+      width: 76cqw;
+      max-width: 320px;
+      max-height: 24cqh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -170,10 +169,12 @@
     .jri-logo-img {
       width: 100%;
       height: 100%;
+      max-height: 24cqh;
       object-fit: contain;
-      background: transparent;
-      mix-blend-mode: multiply;
-      filter: contrast(1.04) saturate(1.06);
+      background: transparent !important;
+      mix-blend-mode: normal;
+      box-shadow: none !important;
+      filter: contrast(1.08) saturate(1.15);
     }
 
     .welcome-text {
@@ -570,7 +571,7 @@
       <!-- 1. TAMPILAN AWAL / LOADING -->
       <section class="splash-screen" id="splashScreen">
         <div class="logo-stage">
-          <img class="jri-logo-img" src="2174.png" alt="Logo JRI" draggable="false" oncontextmenu="return false;" />
+          <img class="jri-logo-img" src="2175 (1).png" alt="Logo WNI" draggable="false" oncontextmenu="return false;" />
         </div>
         <h2 class="welcome-text"><span id="typedWelcome"></span><span class="typing-cursor"></span></h2>
       </section>
@@ -729,19 +730,17 @@
       const text = 'SELAMAT DATANG';
       let index = 0;
 
-      // Mulai animasi ketik setelah logo muncul sedikit
       setTimeout(() => {
         const typingInterval = setInterval(() => {
           typedEl.textContent += text.charAt(index);
           index++;
           if (index >= text.length) {
             clearInterval(typingInterval);
-            // Tunggu sebentar setelah selesai diketik, lalu sembunyikan splash screen
             setTimeout(() => {
               splash.classList.add('hide');
             }, 900);
           }
-        }, 120); // Kecepatan ketik per huruf (120ms)
+        }, 120);
       }, 650);
 
       updateClock();
