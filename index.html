@@ -1,69 +1,824 @@
-HTML
-background-dashboard.html
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Background — Dashboard Bisnis</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    --c1: #a78bfa;  /* glow ungu */
-    --c2: #60a5fa;  /* glow biru */
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    background: #070b1f;
-    overflow-x: hidden;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jri Munawar - Personal Digital Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  /* ============ BACKGROUND (satu warna final) ============ */
-  .bg {
-    position: fixed; inset: 0; z-index: -3;
-    background:
-      radial-gradient(ellipse 60% 50% at 82% 8%,  rgba(124, 58, 237, .38), transparent 62%),
-      radial-gradient(ellipse 55% 45% at 12% 88%, rgba(59, 130, 246, .30), transparent 62%),
-      radial-gradient(ellipse 45% 38% at 50% 52%, rgba(30, 64, 175,  .16), transparent 70%),
-      linear-gradient(135deg, #070b1f 0%, #12173a 48%, #2a1660 100%);
-  }
+  <style>
+    :root {
+      --phone-bezel: #18181b;
+      --primary-blue: #0066ff;
+      --logo-blue: #0047e1;
+      --text-dark: #111827;
+      --text-muted: #94a3b8;
+    }
 
-  /* grain halus biar terasa premium */
-  .noise {
-    position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: .05;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/></svg>");
-  }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-  /* orb cahaya melayang */
-  .orb {
-    position: fixed; border-radius: 50%; z-index: -2; pointer-events: none;
-    filter: blur(70px); opacity: .45;
-  }
-  .orb-1 {
-    width: 42vmax; height: 42vmax; left: -10vmax; top: -12vmax;
-    background: var(--c1); animation: float1 14s ease-in-out infinite alternate;
-  }
-  .orb-2 {
-    width: 36vmax; height: 36vmax; right: -8vmax; bottom: -10vmax;
-    background: var(--c2); animation: float2 16s ease-in-out infinite alternate;
-  }
-  @keyframes float1 { from { transform: translate(0, 0); } to { transform: translate(6vmax, 4vmax); } }
-  @keyframes float2 { from { transform: translate(0, 0); } to { transform: translate(-5vmax, -4vmax); } }
-  @media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #ffffff 0%, #e9f0f8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
 
-  /* vignette gelap di tepi biar fokus ke tengah */
-  .vignette {
-    position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(ellipse 120% 90% at 50% 42%, transparent 55%, rgba(0, 0, 0, .38) 100%);
-  }
-</style>
+    /* ==========================================
+       BINGKAI HP (RAPI DI HP, LAPTOP & PC)
+    ========================================== */
+    .phone-wrapper {
+      position: relative;
+      height: min(840px, 94dvh);
+      aspect-ratio: 9 / 19;
+      max-width: 94vw;
+      background: var(--phone-bezel);
+      border-radius: clamp(34px, 5vh, 48px);
+      padding: clamp(10px, 1.4vh, 14px);
+      box-shadow:
+        0 28px 65px -15px rgba(15, 23, 42, 0.32),
+        0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+      display: flex;
+    }
+
+    /* Tombol Power Samping */
+    .phone-wrapper::after {
+      content: '';
+      position: absolute;
+      right: -4px;
+      top: 23%;
+      width: 4px;
+      height: 54px;
+      background: #27272a;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* Layar Bagian Dalam + Background HP */
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: clamp(26px, 4vh, 36px);
+      overflow: hidden;
+      background: url('background.png') center / cover no-repeat,
+                  linear-gradient(160deg, #d7e7f9 0%, #edf4fc 45%, #c9dff6 100%);
+      container-type: size;
+    }
+
+    /* Status Bar (Jam, WiFi, Sinyal, Baterai) */
+    .status-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      height: 6cqh;
+      padding: 1.8cqh 6cqw 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 3.3cqw;
+      font-weight: 600;
+      color: #1e293b;
+      pointer-events: none;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 1.6cqw;
+    }
+
+    .status-icons svg {
+      height: 3cqw;
+      width: auto;
+      display: block;
+    }
+
+    /* ==========================================
+       1. LOADING / SPLASH SCREEN BERWIBAWA (GAMBAR 1)
+    ========================================== */
+    .splash-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: url('background.png') center / cover no-repeat,
+                  linear-gradient(160deg, #d7e7f9 0%, #eff5fd 50%, #cfe2f6 100%);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .splash-screen.hide {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .loader-emblem {
+      position: relative;
+      width: 48cqw;
+      height: 48cqw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Cincin Energi Berputar Halus & Berwibawa */
+    .loader-ring-outer {
+      position: absolute;
+      inset: -4.5cqw;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      border-top-color: #0066ff;
+      border-right-color: rgba(0, 102, 255, 0.35);
+      animation: spinSmooth 1.7s cubic-bezier(0.6, 0.15, 0.4, 0.85) infinite;
+    }
+
+    .loader-ring-inner {
+      position: absolute;
+      inset: -9cqw;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      border-bottom-color: rgba(0, 71, 225, 0.55);
+      border-left-color: rgba(56, 189, 248, 0.4);
+      animation: spinReverse 2.6s linear infinite;
+    }
+
+    .loader-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 102, 255, 0.24) 0%, transparent 72%);
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+
+    .jri-logo-svg {
+      width: 43cqw;
+      height: 43cqw;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 10px 22px rgba(0, 102, 255, 0.25));
+      animation: logoPop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .welcome-text {
+      margin-top: 4.5cqh;
+      font-size: 5.2cqw;
+      font-weight: 700;
+      color: var(--text-dark);
+      letter-spacing: 0.02em;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+
+    .loading-bar-wrap {
+      margin-top: 2.8cqh;
+      width: 44cqw;
+      height: 4px;
+      background: rgba(0, 102, 255, 0.15);
+      border-radius: 99px;
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.45s forwards;
+    }
+
+    .loading-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #0047e1, #007bff, #38bdf8);
+      border-radius: 99px;
+      animation: fillProgress 2.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .loading-caption {
+      margin-top: 1.5cqh;
+      font-size: 2.6cqw;
+      font-weight: 600;
+      color: #64748b;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.55s forwards;
+    }
+
+    @keyframes spinSmooth {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      to { transform: rotate(-360deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(0.94); opacity: 0.55; }
+      50% { transform: scale(1.14); opacity: 1; }
+    }
+    @keyframes logoPop {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fillProgress {
+      0% { width: 0%; }
+      45% { width: 58%; }
+      85% { width: 90%; }
+      100% { width: 100%; }
+    }
+
+    /* ==========================================
+       AREA SCROLL DALAM LAYAR HP
+    ========================================== */
+    .screen-scroll {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .screen-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .page-section {
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6.5cqh 5cqw 3cqh;
+    }
+
+    /* ==========================================
+       2. HALAMAN UTAMA (GAMBAR 2)
+    ========================================== */
+    .brand-top-logo {
+      width: 68cqw;
+      height: auto;
+      margin-top: 0.8cqh;
+      filter: drop-shadow(0 4px 10px rgba(0, 71, 225, 0.14));
+    }
+
+    .profile-name {
+      margin-top: 1.4cqh;
+      font-size: 8.2cqw;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.02em;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .profile-subtitle {
+      margin-top: 0.7cqh;
+      font-size: 3.7cqw;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Kolase Foto Polaroid */
+    .polaroid-stage {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      margin-top: 1cqh;
+    }
+
+    .polaroid {
+      position: absolute;
+      background: #ffffff;
+      padding: 1.8cqw 1.8cqw 3.8cqw;
+      border-radius: 2px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .polaroid:hover {
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.25);
+      z-index: 20 !important;
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 1 / 1.03;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      background: #e2e8f0;
+    }
+
+    /* Tata Letak Polaroid Sesuai Gambar 2 */
+    .p-1 { width: 44cqw; top: 1.5cqh; left: 3cqw; transform: rotate(-6deg); z-index: 3; }
+    .p-1:hover { transform: rotate(-2deg) scale(1.06); }
+
+    .p-2 { width: 40cqw; top: 13cqh; right: 1cqw; transform: rotate(22deg); z-index: 4; }
+    .p-2:hover { transform: rotate(10deg) scale(1.06); }
+
+    .p-3 { width: 34cqw; top: 30.5cqh; left: 2cqw; transform: rotate(-6deg); z-index: 3; }
+    .p-3:hover { transform: rotate(-1deg) scale(1.07); }
+
+    .p-4 { width: 31cqw; top: 38.5cqh; right: 3cqw; transform: rotate(11deg); z-index: 3; }
+    .p-4:hover { transform: rotate(4deg) scale(1.07); }
+
+    .p-5 { width: 21cqw; top: 47.5cqh; left: 23cqw; padding: 1.2cqw 1.2cqw 2.4cqw; transform: rotate(-18deg); z-index: 5; }
+    .p-5:hover { transform: rotate(-4deg) scale(1.12); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 1.6cqh;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3cqh;
+      color: #64748b;
+      font-size: 2.7cqw;
+      font-weight: 600;
+      cursor: pointer;
+      z-index: 15;
+      animation: bounceHint 2s infinite;
+    }
+
+    @keyframes bounceHint {
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.75; }
+      50% { transform: translate(-50%, 4px); opacity: 1; }
+    }
+
+    /* ==========================================
+       3. HALAMAN MENU APLIKASI (GAMBAR 3)
+    ========================================== */
+    .apps-page {
+      justify-content: flex-start;
+      padding-top: 12cqh;
+    }
+
+    .apps-container {
+      width: 84cqw;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5cqh;
+    }
+
+    .apps-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      justify-items: center;
+      align-items: start;
+      gap: 3cqw;
+    }
+
+    .apps-row-top {
+      grid-template-columns: repeat(2, 1fr);
+      padding: 0 5cqw;
+    }
+
+    .app-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.1cqh;
+      text-decoration: none;
+      color: var(--text-dark);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .app-item:hover {
+      transform: translateY(-4px) scale(1.06);
+    }
+
+    .app-item:active {
+      transform: scale(0.94);
+    }
+
+    .app-icon-box {
+      width: 15.5cqw;
+      height: 15.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      overflow: hidden;
+      filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.1));
+    }
+
+    .app-icon-square {
+      border-radius: 3.6cqw;
+    }
+
+    .app-icon-box svg,
+    .app-icon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .app-label {
+      font-size: 3.2cqw;
+      font-weight: 600;
+      color: #1e293b;
+      text-align: center;
+    }
+
+    .scroll-top-hint {
+      margin-top: auto;
+      margin-bottom: 1cqh;
+      display: flex;
+      align-items: center;
+      gap: 1cqw;
+      font-size: 2.8cqw;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      padding: 1cqh 3.2cqw;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(6px);
+      transition: background 0.2s;
+    }
+
+    .scroll-top-hint:hover {
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    /* ==========================================
+       MODAL ZOOM FOTO
+    ========================================== */
+    .photo-modal {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6cqw;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .photo-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .photo-modal-card {
+      background: #fff;
+      padding: 2.5cqw 2.5cqw 5cqw;
+      border-radius: 5px;
+      width: 82cqw;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      transform: scale(0.9);
+      transition: transform 0.25s ease;
+    }
+
+    .photo-modal.open .photo-modal-card {
+      transform: scale(1);
+    }
+
+    .photo-modal-card img {
+      width: 100%;
+      max-height: 55cqh;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-close-text {
+      margin-top: 2cqh;
+      color: #e2e8f0;
+      font-size: 3.2cqw;
+      font-weight: 500;
+    }
+
+    @media (max-width: 480px) {
+      .phone-wrapper {
+        height: 96dvh;
+        max-width: 96vw;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <div class="bg"></div>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="noise"></div>
-  <div class="vignette"></div>
+  <main class="phone-wrapper" aria-label="Tampilan Smartphone Personal Digital Dashboard">
+    <div class="phone-screen">
+
+      <!-- Status Bar HP -->
+      <header class="status-bar">
+        <span id="clockTime">09:00</span>
+        <div class="status-icons">
+          <!-- WiFi -->
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 18.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-4.24-2.83a6 6 0 0 1 8.48 0l-1.41 1.41a4 4 0 0 0-5.66 0l-1.41-1.41zm-3.54-3.53a11 11 0 0 1 15.56 0l-1.42 1.41a9 9 0 0 0-12.72 0l-1.42-1.41zm-3.53-3.54a16 16 0 0 1 22.62 0l-1.41 1.42a14 14 0 0 0-19.8 0L.69 8.6z"/>
+          </svg>
+          <!-- Sinyal -->
+          <svg viewBox="0 0 20 16" fill="currentColor">
+            <rect x="1" y="11" width="3" height="4" rx="0.8"/>
+            <rect x="6" y="8" width="3" height="7" rx="0.8"/>
+            <rect x="11" y="5" width="3" height="10" rx="0.8"/>
+            <rect x="16" y="1" width="3" height="14" rx="0.8"/>
+          </svg>
+          <!-- Baterai -->
+          <svg viewBox="0 0 28 14" fill="none">
+            <rect x="1" y="1.5" width="22" height="11" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="3" y="3.5" width="18" height="7" rx="1.2" fill="currentColor"/>
+            <path d="M25 5v4a1.5 1.5 0 0 0 0-4z" fill="currentColor"/>
+          </svg>
+        </div>
+      </header>
+
+      <!-- 1. TAMPILAN AWAL / LOADING (GAMBAR 1) -->
+      <section class="splash-screen" id="splashScreen">
+        <div class="loader-emblem">
+          <div class="loader-glow"></div>
+          <div class="loader-ring-outer"></div>
+          <div class="loader-ring-inner"></div>
+          <!-- Logo JRI Bulat Biru -->
+          <svg class="jri-logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <mask id="jriCutout">
+                <rect width="200" height="200" fill="black"/>
+                <circle cx="100" cy="100" r="88" fill="white"/>
+                <circle cx="100" cy="100" r="72" fill="black"/>
+              </mask>
+            </defs>
+            <!-- Cincin Luar Terpotong Elegan -->
+            <g fill="#0066ff">
+              <path d="M35,44 A86,86 0 0,1 168,54 L152,65 A68,68 0 0,0 48,44 Z"/>
+              <path d="M174,61 A86,86 0 0,1 165,154 L153,142 A68,68 0 0,0 160,68 Z"/>
+              <path d="M148,167 A86,86 0 0,1 26,144 L41,134 A68,68 0 0,0 137,156 Z"/>
+              <!-- Huruf J -->
+              <path d="M62,48 H84 V104 C84,131 66,144 37,144 H22 L15,122 H34 C51,122 62,115 62,100 Z"/>
+              <!-- Huruf R -->
+              <path d="M84,65 H123 C144,65 154,77 154,93 C154,106 146,116 135,120 L165,158 L145,172 L106,120 H102 V146 H80 V88 H102 V104 H121 C128,104 132,100 132,94 C132,88 128,84 121,84 H84 Z"/>
+              <!-- Huruf I -->
+              <path d="M161,58 L175,54 L159,149 L146,138 Z"/>
+            </g>
+          </svg>
+        </div>
+        <h2 class="welcome-text">Selamat Datang</h2>
+        <div class="loading-bar-wrap">
+          <div class="loading-bar-fill"></div>
+        </div>
+        <p class="loading-caption">Memuat Dashboard</p>
+      </section>
+
+      <!-- AREA SCROLL UTAMA -->
+      <div class="screen-scroll" id="screenScroll">
+
+        <!-- 2. HALAMAN UTAMA (GAMBAR 2) -->
+        <section class="page-section" id="homePage">
+          <!-- Logo Biru Bagian Atas (Sesuai Gambar 2 & 10) -->
+          <svg class="brand-top-logo" viewBox="0 0 420 110" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#0047e1">
+              <polygon points="10,18 46,18 82,74 64,98"/>
+              <polygon points="69,102 122,18 158,18 90,104"/>
+              <polygon points="124,22 156,22 188,68 171,92"/>
+              <path d="M176,96 L216,32 C222,22 232,18 244,18 L272,18 C286,18 296,24 304,36 L332,76 L354,76 L342,96 L316,96 C306,96 298,90 292,82 L264,42 C260,36 254,34 246,34 C238,34 233,37 229,43 L194,96 Z"/>
+              <path d="M214,96 L246,46 L258,46 L292,96 L270,96 L250,66 L232,96 Z"/>
+              <polygon points="338,18 372,18 328,96 296,96"/>
+              <polygon points="378,18 410,18 402,33 370,33"/>
+              <polygon points="366,40 398,40 364,96 332,96"/>
+            </g>
+          </svg>
+
+          <h1 class="profile-name">Jri munawar</h1>
+          <p class="profile-subtitle">Personal Digital Dashboard</p>
+
+          <!-- Kolase 5 Foto Polaroid -->
+          <div class="polaroid-stage">
+            <div class="polaroid p-1" onclick="openModal('foto1.jpg')">
+              <img src="foto1.jpg" alt="Foto Jri Jas Hitam" />
+            </div>
+            <div class="polaroid p-2" onclick="openModal('foto2.jpg')">
+              <img src="foto2.jpg" alt="Foto Jri Outdoor" />
+            </div>
+            <div class="polaroid p-3" onclick="openModal('foto3.jpg')">
+              <img src="foto3.jpg" alt="Foto Jri Kantor" />
+            </div>
+            <div class="polaroid p-4" onclick="openModal('foto4.jpg')">
+              <img src="foto4.jpg" alt="Foto Jri Laptop" />
+            </div>
+            <div class="polaroid p-5" onclick="openModal('foto5.jpg')">
+              <img src="foto5.jpg" alt="Foto Jri Jas Navy" />
+            </div>
+          </div>
+
+          <!-- Tombol/Petunjuk Scroll ke Bawah -->
+          <div class="scroll-hint" onclick="scrollToApps()">
+            <span>Scroll ke bawah</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </section>
+
+        <!-- 3. HALAMAN MENU APLIKASI / SOSMED (GAMBAR 3) -->
+        <section class="page-section apps-page" id="appsPage">
+          <div class="apps-container">
+
+            <!-- Baris 1: YouTube & Infotrink -->
+            <div class="apps-row apps-row-top">
+              <a href="https://youtube.com" target="_blank" rel="noopener" class="app-item">
+                <div class="app-icon-box" style="background:#ffffff;">
+                  <svg viewBox="0 0 64 64">
+                    <rect x="14" y="20" width="36" height="24" rx="7" fill="#FF0000"/>
+                    <polygon points="28,26 28,38 39,32" fill="#FFFFFF"/>
+                  </svg>
+                </div>
+                <span class="app-label">YouTube</span>
+              </a>
+
+              <a href="#" target="_blank" rel="noopener" class="app-item">
+                <div class="app-icon-box">
+                  <img src="infotrink.png" alt="Infotrink" />
+                </div>
+                <span class="app-label">Infotrink</span>
+              </a>
+            </div>
+
+            <!-- Baris 2: TikTok, Facebook, Discord -->
+            <div class="apps-row">
+              <a href="https://tiktok.com" target="_blank" rel="noopener" class="app-item">
+                <div class="app-icon-box" style="background:#000000;">
+                  <svg viewBox="0 0 64 64">
+                    <path d="M36 16v22a8 8 0 1 1-6-7.7v5.5a3 3 0 1 0 2 2.8V16h5c.8 4.4 4.1 7.6 8.5 8.1v5.2a13.2 13.2 0 0 1-8.5-3.1z" fill="#25F4EE" transform="translate(-1.2,-1.2)"/>
+                    <path d="M36 16v22a8 8 0 1 1-6-7.7v5.5a3 3 0 1 0 2 2.8V16h5c.8 4.4 4.1 7.6 8.5 8.1v5.2a13.2 13.2 0 0 1-8.5-3.1z" fill="#FE2C55" transform="translate(1.2,1.2)"/>
+                    <path d="M36 16v22a8 8 0 1 1-6-7.7v5.5a3 3 0 1 0 2 2.8V16h5c.8 4.4 4.1 7.6 8.5 8.1v5.2a13.2 13.2 0 0 1-8.5-3.1z" fill="#FFFFFF"/>
+                  </svg>
+                </div>
+                <span class="app-label">TikTok</span>
+              </a>
+
+              <a href="https://facebook.com" target="_blank" rel="noopener" class="app-item">
+                <div class="app-icon-box" style="background:#1877F2;">
+                  <svg viewBox="0 0 64 64">
+                    <path d="M36 52V35h5.7l.9-6.6H36v-4.2c0-1.9.5-3.2 3.3-3.2h3.5V15.1c-.6-.1-2.7-.3-5.1-.3-5 0-8.5 3.1-8.5 8.7v4.9H23.5V35h5.7v17H36z" fill="#FFFFFF"/>
+                  </svg>
+                </div>
+                <span class="app-label">Facebook</span>
+              </a>
+
+              <a href="https://discord.com" target="_blank" rel="noopener" class="app-item">
+                <div class="app-icon-box" style="background:#5865F2;">
+                  <svg viewBox="0 0 64 64">
+                    <path d="M44.5 22.8a26.4 26.4 0 0 0-6.5-2l-.9 1.8a24.3 24.3 0 0 0-10.2 0l-.9-1.8a26.4 26.4 0 0 0-6.5 2c-4.1 6.1-5.2 12-4.6 17.9a26.9 26.9 0 0 0 8.1 4.1l1.7-2.8a17 17 0 0 1-2.7-1.3l.7-.5a19.3 19.3 0 0 0 16.2 0l.7.5a17 17 0 0 1-2.7 1.3l1.7 2.8a26.9 26.9 0 0 0 8.1-4.1c.7-6.8-1.1-12.7-4.7-17.9zM26.5 36.8c-1.6 0-2.9-1.5-2.9-3.3s1.3-3.3 2.9-3.3 2.9 1.5 2.9 3.3-1.3 3.3-2.9 3.3zm11 0c-1.6 0-2.9-1.5-2.9-3.3s1.3-3.3 2.9-3.3 2.9 1.5 2.9 3.3-1.3 3.3-2.9 3.3z" fill="#FFFFFF"/>
+                  </svg>
+                </div>
+                <span class="app-label">Discord</span>
+              </a>
+            </div>
+
+            <!-- Baris 3: WhatsApp, WeChat, Instagram -->
+            <div class="apps-row">
+              <a href="https://whatsapp.com" target="_blank" rel="noopener" class="app-item">
+                <div class="app-icon-box app-icon-square" style="background:#25D366;">
+                  <svg viewBox="0 0 64 64">
+                    <path d="M32 14a17 17 0 0 0-14.7 25.5L15 48l8.8-2.3A17 17 0 1 0 32 14zm0 30.8a13.8 13.8 0 0 1-7-1.9l-.5-.3-5.2 1.4 1.4-5.1-.3-.5A13.8 13.8 0 1 1 32 44.8zm7.6-10.3c-.4-.2-2.4-1.2-2.8-1.3s-.6-.2-.9.2-1 1.3-1.2 1.6-.4.3-.8.1a11.3 11.3 0 0 1-5.6-4.9c-.4-.7.4-.7 1.2-2.2.1-.3.1-.5 0-.7s-.9-2.2-1.2-3c-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5s-1.5 1.4-1.5 3.5 1.5 4.1 1.7 4.4c.2.3 3 4.6 7.2 6.4 4.2 1.8 4.2 1.2 5 1.1.8-.1 2.4-1 2.8-1.9s.3-1.8.2-1.9-.3-.3-.7-.5z" fill="#FFFFFF"/>
+                  </svg>
+                </div>
+                <span class="app-label">WhatsApp</span>
+              </a>
+
+              <a href="https://wechat.com" target="_blank" rel="noopener" class="app-item">
+                <div class="app-icon-box app-icon-square" style="background:#07C160;">
+                  <svg viewBox="0 0 64 64">
+                    <path d="M27.5 18C20 18 14 23 14 29.2c0 3.5 1.9 6.7 5 8.8l-1.2 3.8 4.3-2.2c1.7.5 3.5.8 5.4.8 7.5 0 13.5-5 13.5-11.2S35 18 27.5 18zm-4.4 9.1a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zm8.8 0a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4z" fill="#FFFFFF"/>
+                    <path d="M40.5 29c-6.1 0-11 4.1-11 9.2s4.9 9.2 11 9.2c1.5 0 3-.3 4.4-.7l3.5 1.8-1-3.1c2.5-1.7 4.1-4.3 4.1-7.2 0-5.1-4.9-9.2-11-9.2zm-3.6 7.5a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8zm7.2 0a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8z" fill="#FFFFFF" stroke="#07C160" stroke-width="1.2"/>
+                  </svg>
+                </div>
+                <span class="app-label">WeChat</span>
+              </a>
+
+              <a href="https://instagram.com" target="_blank" rel="noopener" class="app-item">
+                <div class="app-icon-box app-icon-square" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);">
+                  <svg viewBox="0 0 64 64">
+                    <rect x="17" y="17" width="30" height="30" rx="8" fill="none" stroke="#FFFFFF" stroke-width="3.6"/>
+                    <circle cx="32" cy="32" r="7.2" fill="none" stroke="#FFFFFF" stroke-width="3.6"/>
+                    <circle cx="41" cy="23" r="2.1" fill="#FFFFFF"/>
+                  </svg>
+                </div>
+                <span class="app-label">Instagram</span>
+              </a>
+            </div>
+
+            <!-- Baris 4: Threads, X, Gmail -->
+            <div class="apps-row">
+              <a href="https://threads.net" target="_blank" rel="noopener" class="app-item">
+                <div class="app-icon-box" style="background:#000000;">
+                  <svg viewBox="0 0 64 64" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round">
+                    <path d="M38.5 29.5c-.4-5.2-3.4-8.1-7.8-8.1-4.8 0-8.1 3.7-8.1 9.5 0 6.1 3.6 10.1 9.1 10.1 4.1 0 7-2 8.2-5.3"/>
+                    <path d="M32 35.8c-2.6 0-4.4-1.5-4.4-3.7 0-2.3 1.8-3.8 4.6-3.8 2.9 0 5.3 1.5 6.4 4.1 1.4-6.3-1.4-14.2-8.2-14.2-7.5 0-12.5 5.6-12.5 13.8 0 8.5 5.3 13.9 13.4 13.9 6.3 0 10.9-3.1 12.6-8.4"/>
+                  </svg>
+                </div>
+                <span class="app-label">Threads</span>
+              </a>
+
+              <a href="https://x.com" target="_blank" rel="noopener" class="app-item">
+                <div class="app-icon-box" style="background:#000000;">
+                  <svg viewBox="0 0 64 64">
+                    <path d="M35.4 29.5L47 16h-2.8L34.1 27.7 26.1 16H16.8l12.2 17.7L16.8 48h2.8l10.6-12.4L38.7 48H48L35.4 29.5zm-3.8 4.4l-1.2-1.8L20.6 18.1h4.2l8 11.4 1.2 1.8 10.4 14.8h-4.2l-8.6-12.2z" fill="#FFFFFF"/>
+                  </svg>
+                </div>
+                <span class="app-label">X</span>
+              </a>
+
+              <a href="mailto:jrimunawar@gmail.com" class="app-item">
+                <div class="app-icon-box" style="background:#ffffff;">
+                  <svg viewBox="0 0 64 64">
+                    <path d="M17 44h6V31l-6-4.5V44z" fill="#4285F4"/>
+                    <path d="M41 44h6V26.5L41 31v13z" fill="#34A853"/>
+                    <path d="M41 21.5V31l6-4.5v-2.4c0-3-3.4-4.7-5.8-2.9l-.2.3z" fill="#FBBC05"/>
+                    <path d="M23 31v-9.5l9 6.8 9-6.8V31l-9 6.8L23 31z" fill="#EA4335"/>
+                    <path d="M17 24.1v2.4l6 4.5v-9.5l-.2-.2c-2.4-1.8-5.8-.1-5.8 2.8z" fill="#C5221F"/>
+                  </svg>
+                </div>
+                <span class="app-label">Gmail</span>
+              </a>
+            </div>
+
+          </div>
+
+          <div class="scroll-top-hint" onclick="scrollToHome()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+            <span>Kembali ke atas</span>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Modal Perbesar Foto Polaroid -->
+      <div class="photo-modal" id="photoModal" onclick="closeModal()">
+        <div class="photo-modal-card" onclick="event.stopPropagation()">
+          <img id="modalImg" src="" alt="Preview Foto" />
+        </div>
+        <span class="modal-close-text">Ketuk area gelap untuk menutup</span>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    // 1. Transisi Loading Awal (Gambar 1) ke Halaman Utama (Gambar 2)
+    window.addEventListener('DOMContentLoaded', () => {
+      const splash = document.getElementById('splashScreen');
+      setTimeout(() => {
+        splash.classList.add('hide');
+      }, 2800);
+    });
+
+    // 2. Navigasi Scroll Halus antara Halaman Utama & Halaman Aplikasi
+    const screenScroll = document.getElementById('screenScroll');
+    function scrollToApps() {
+      document.getElementById('appsPage').scrollIntoView({ behavior: 'smooth' });
+    }
+    function scrollToHome() {
+      document.getElementById('homePage').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 3. Modal Zoom Foto Polaroid
+    const photoModal = document.getElementById('photoModal');
+    const modalImg = document.getElementById('modalImg');
+
+    function openModal(src) {
+      modalImg.src = src;
+      photoModal.classList.add('open');
+    }
+
+    function closeModal() {
+      photoModal.classList.remove('open');
+    }
+  </script>
 
 </body>
 </html>
