@@ -121,8 +121,8 @@
     }
 
     /* ==========================================
-       1. LOADING / SPLASH SCREEN BARU
-          (Logo WNI + Efek Ketik "SELAMAT DATANG")
+       1. LOADING / SPLASH SCREEN
+          (Logo JRI + Efek Ketik "SELAMAT DATANG")
     ========================================== */
     .splash-screen {
       position: absolute;
@@ -133,58 +133,58 @@
       align-items: center;
       justify-content: center;
       padding: 8cqh 6cqw;
+      cursor: pointer;
       background:
-        radial-gradient(circle at 50% 42%, #ffffff 0%, #e7f0fb 55%, #d6e6f8 100%);
-      perspective: 900px;
+        linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(232, 241, 252, 0.98) 60%, rgba(210, 227, 247, 1) 100%);
       transition:
-        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.9s ease;
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
 
     .splash-screen.hide {
       opacity: 0;
-      transform: scale(1.06);
-      filter: blur(6px);
+      transform: scale(1.04);
       pointer-events: none;
     }
 
     .logo-stage {
       position: relative;
-      width: 76cqw;
-      max-width: 320px;
-      max-height: 24cqh;
+      width: 58cqw;
+      max-width: 280px;
+      max-height: 36cqh;
+      aspect-ratio: 1 / 1;
+      padding: 2cqw;
+      border-radius: 22px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transform-style: preserve-3d;
-      opacity: 0;
-      transform: translate3d(0, 26px, -60px) scale(0.84) rotateX(8deg);
-      filter: blur(10px);
+      border-bottom: 2px solid rgba(0, 71, 225, 0.28);
+      transform: translateY(0) scale(1);
       animation:
-        cinematicLogoIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards,
-        executiveBreath 3.6s ease-in-out 1.3s infinite;
+        executiveEntrance 0.75s cubic-bezier(0.16, 1, 0.3, 1) both,
+        executiveHold 2.8s ease-in-out 0.75s infinite;
+      will-change: transform;
     }
 
     .jri-logo-img {
       width: 100%;
       height: 100%;
-      max-height: 24cqh;
       object-fit: contain;
       background: transparent !important;
-      mix-blend-mode: normal;
+      mix-blend-mode: multiply;
       box-shadow: none !important;
-      filter: contrast(1.08) saturate(1.15);
+      filter: contrast(1.04) saturate(1.06) drop-shadow(0 10px 20px rgba(0, 71, 225, 0.14));
     }
 
     .welcome-text {
-      margin-top: 4.5cqh;
+      margin-top: 4.2cqh;
       min-height: 1.4em;
-      font-size: 4.8cqw;
+      font-size: 4.7cqw;
       font-weight: 800;
       color: #0f172a;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.2em;
       text-align: center;
       display: inline-flex;
       align-items: center;
@@ -194,10 +194,10 @@
     .typing-cursor {
       display: inline-block;
       width: 2px;
-      height: 1.1em;
+      height: 1.05em;
       background-color: #0047e1;
-      margin-left: 4px;
-      animation: blinkCursor 0.7s step-end infinite;
+      margin-left: 5px;
+      animation: blinkCursor 0.75s step-end infinite;
     }
 
     @keyframes blinkCursor {
@@ -205,25 +205,21 @@
       50% { opacity: 0; }
     }
 
-    @keyframes cinematicLogoIn {
+    @keyframes executiveEntrance {
       0% {
-        opacity: 0;
-        transform: translate3d(0, 26px, -60px) scale(0.84) rotateX(8deg);
-        filter: blur(10px);
+        transform: translateY(18px) scale(0.95);
       }
       100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1) rotateX(0deg);
-        filter: blur(0px);
+        transform: translateY(0) scale(1);
       }
     }
 
-    @keyframes executiveBreath {
+    @keyframes executiveHold {
       0%, 100% {
-        transform: scale(1);
+        transform: translateY(0) scale(1);
       }
       50% {
-        transform: scale(1.028);
+        transform: translateY(-3px) scale(1.015);
       }
     }
 
@@ -569,11 +565,11 @@
       </header>
 
       <!-- 1. TAMPILAN AWAL / LOADING -->
-      <section class="splash-screen" id="splashScreen">
+      <section class="splash-screen" id="splashScreen" onclick="dismissSplash()" title="Ketuk untuk langsung masuk">
         <div class="logo-stage">
-          <img class="jri-logo-img" src="2175 (1).png" alt="Logo WNI" draggable="false" oncontextmenu="return false;" />
+          <img class="jri-logo-img" src="2174.png" alt="Logo JRI" draggable="false" oncontextmenu="return false;" />
         </div>
-        <h2 class="welcome-text"><span id="typedWelcome"></span><span class="typing-cursor"></span></h2>
+        <h2 class="welcome-text"><span id="typedWelcome"></span><span class="typing-cursor" id="typingCursor"></span></h2>
       </section>
 
       <!-- AREA SCROLL UTAMA -->
@@ -600,8 +596,8 @@
             <div class="polaroid p-4" onclick="openModal('foto4.jpg')">
               <img src="foto4.jpg" alt="Foto Jri 4" draggable="false" oncontextmenu="return false;" />
             </div>
-            <div class="polaroid p-5" onclick="openModal('IMG-20261222-WA0005.jpg')">
-              <img src="IMG-20261222-WA0005.jpg" alt="Foto Jri 5" draggable="false" oncontextmenu="return false;" />
+            <div class="polaroid p-5" onclick="openModal('IMG-20261223-WA0001.jpg')">
+              <img src="IMG-20261223-WA0001.jpg" alt="Foto Jri 5" draggable="false" oncontextmenu="return false;" />
             </div>
           </div>
 
@@ -724,25 +720,45 @@
   </main>
 
   <script>
-    window.addEventListener('DOMContentLoaded', () => {
+    let splashDismissed = false;
+    let hideTimeoutId = null;
+    let typingIntervalId = null;
+
+    function dismissSplash() {
+      if (splashDismissed) return;
+      splashDismissed = true;
+      clearTimeout(hideTimeoutId);
+      clearInterval(typingIntervalId);
       const splash = document.getElementById('splashScreen');
+      if (splash) splash.classList.add('hide');
+    }
+
+    function startSplashTyping() {
       const typedEl = document.getElementById('typedWelcome');
+      const cursorEl = document.getElementById('typingCursor');
+      if (!typedEl) return;
+
       const text = 'SELAMAT DATANG';
       let index = 0;
+      typedEl.textContent = '';
 
-      setTimeout(() => {
-        const typingInterval = setInterval(() => {
-          typedEl.textContent += text.charAt(index);
-          index++;
-          if (index >= text.length) {
-            clearInterval(typingInterval);
-            setTimeout(() => {
-              splash.classList.add('hide');
-            }, 900);
-          }
-        }, 120);
-      }, 650);
+      typingIntervalId = setInterval(() => {
+        if (splashDismissed) {
+          clearInterval(typingIntervalId);
+          return;
+        }
+        typedEl.textContent += text.charAt(index);
+        index++;
+        if (index >= text.length) {
+          clearInterval(typingIntervalId);
+          if (cursorEl) cursorEl.style.opacity = '0.35';
+          hideTimeoutId = setTimeout(dismissSplash, 1100);
+        }
+      }, 95);
+    }
 
+    window.addEventListener('DOMContentLoaded', () => {
+      startSplashTyping();
       updateClock();
       setInterval(updateClock, 1000);
       initBattery();
@@ -750,6 +766,7 @@
 
     function updateClock() {
       const clockEl = document.getElementById('clockTime');
+      if (!clockEl) return;
       const now = new Date();
       const hours = String(now.getHours()).padStart(2, '0');
       const minutes = String(now.getMinutes()).padStart(2, '0');
