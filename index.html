@@ -1,68 +1,30 @@
+HTML
+background-dashboard.html
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Preview Background — Dashboard Bisnis Personal</title>
+<title>Background — Dashboard Bisnis</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; }
   body {
+    --c1: #a78bfa;  /* glow ungu */
+    --c2: #60a5fa;  /* glow biru */
     font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    color: #fff;
+    background: #070b1f;
     overflow-x: hidden;
-    background: #0a0e1f;
   }
 
-  /* ============ WARNA AKSEN PER TEMA ============ */
-  .theme-royal   { --c1: #a78bfa; --c2: #60a5fa; }
-  .theme-emerald { --c1: #34d399; --c2: #10b981; }
-  .theme-ocean   { --c1: #22d3ee; --c2: #3b82f6; }
-  .theme-gold    { --c1: #fbbf24; --c2: #d97706; }
-  .theme-violet  { --c1: #e879f9; --c2: #818cf8; }
-
-  /* ============ LAPISAN BACKGROUND ============ */
-  .bg { position: fixed; inset: 0; z-index: -3; }
-
-  /* 1 · Midnight Royal — navy → ungu, premium fintech */
-  .theme-royal .bg {
+  /* ============ BACKGROUND (satu warna final) ============ */
+  .bg {
+    position: fixed; inset: 0; z-index: -3;
     background:
       radial-gradient(ellipse 60% 50% at 82% 8%,  rgba(124, 58, 237, .38), transparent 62%),
       radial-gradient(ellipse 55% 45% at 12% 88%, rgba(59, 130, 246, .30), transparent 62%),
       radial-gradient(ellipse 45% 38% at 50% 52%, rgba(30, 64, 175,  .16), transparent 70%),
       linear-gradient(135deg, #070b1f 0%, #12173a 48%, #2a1660 100%);
-  }
-  /* 2 · Emerald Prestige — hijau gelap mewah */
-  .theme-emerald .bg {
-    background:
-      radial-gradient(ellipse 58% 48% at 85% 12%, rgba(16, 185, 129, .32), transparent 62%),
-      radial-gradient(ellipse 50% 42% at 10% 90%, rgba(5, 150, 105,  .28), transparent 62%),
-      radial-gradient(ellipse 40% 35% at 48% 50%, rgba(13, 115, 89,  .15), transparent 70%),
-      linear-gradient(135deg, #02120c 0%, #052e21 52%, #064137 100%);
-  }
-  /* 3 · Deep Ocean — biru laut dalam, tenang & tegas */
-  .theme-ocean .bg {
-    background:
-      radial-gradient(ellipse 60% 50% at 78% 15%, rgba(6, 182, 212,  .30), transparent 62%),
-      radial-gradient(ellipse 50% 42% at 15% 85%, rgba(59, 130, 246,  .28), transparent 62%),
-      radial-gradient(ellipse 42% 36% at 50% 50%, rgba(14, 116, 180,  .15), transparent 70%),
-      linear-gradient(135deg, #020817 0%, #062a52 55%, #0b4f7d 100%);
-  }
-  /* 4 · Charcoal Gold — hitam keemasan, eksklusif */
-  .theme-gold .bg {
-    background:
-      radial-gradient(ellipse 52% 46% at 84% 10%, rgba(234, 179, 8,   .24), transparent 62%),
-      radial-gradient(ellipse 48% 40% at 12% 90%, rgba(180, 83, 9,    .20), transparent 62%),
-      radial-gradient(ellipse 40% 34% at 50% 52%, rgba(120, 53, 15,   .12), transparent 70%),
-      linear-gradient(135deg, #0a0a0c 0%, #17171b 55%, #26201a 100%);
-  }
-  /* 5 · Violet Aurora — ungu magenta, berani & modern */
-  .theme-violet .bg {
-    background:
-      radial-gradient(ellipse 56% 46% at 80% 14%, rgba(217, 70, 239,  .32), transparent 62%),
-      radial-gradient(ellipse 52% 44% at 15% 85%, rgba(99, 102, 241,  .32), transparent 62%),
-      radial-gradient(ellipse 42% 36% at 50% 50%, rgba(67, 56, 202,   .16), transparent 70%),
-      linear-gradient(135deg, #0d0520 0%, #2b0a54 50%, #131a6b 100%);
   }
 
   /* grain halus biar terasa premium */
@@ -93,29 +55,9 @@
     position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(ellipse 120% 90% at 50% 42%, transparent 55%, rgba(0, 0, 0, .38) 100%);
   }
-
-  /* ============ PANEL PEMILIH GRADASI ============ */
-  .switcher {
-    position: fixed; left: 50%; bottom: clamp(1rem, 4vw, 2rem); transform: translateX(-50%);
-    z-index: 10;
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(10, 12, 24, .55);
-    border: 1px solid rgba(255, 255, 255, .14);
-    border-radius: 20px; padding: .8rem 1.1rem;
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    max-width: calc(100vw - 2rem);
-  }
-  .sw-list { display: flex; gap: .65rem; }
-  .sw {
-    width: 38px; height: 38px; border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, .25);
-    cursor: pointer; transition: transform .15s ease, border-color .15s ease;
-  }
-  .sw:hover { transform: scale(1.12); }
-  .sw.active { border-color: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .18); transform: scale(1.12); }
 </style>
 </head>
-<body class="theme-royal">
+<body>
 
   <div class="bg"></div>
   <div class="orb orb-1"></div>
@@ -123,24 +65,5 @@
   <div class="noise"></div>
   <div class="vignette"></div>
 
-  <nav class="switcher">
-    <div class="sw-list">
-      <button class="sw active" data-t="royal"   style="background:linear-gradient(135deg,#070b1f,#2a1660)" aria-label="Midnight Royal"></button>
-      <button class="sw"        data-t="emerald" style="background:linear-gradient(135deg,#02120c,#064137)" aria-label="Emerald Prestige"></button>
-      <button class="sw"        data-t="ocean"   style="background:linear-gradient(135deg,#020817,#0b4f7d)" aria-label="Deep Ocean"></button>
-      <button class="sw"        data-t="gold"    style="background:linear-gradient(135deg,#0a0a0c,#26201a)" aria-label="Charcoal Gold"></button>
-      <button class="sw"        data-t="violet"  style="background:linear-gradient(135deg,#0d0520,#131a6b)" aria-label="Violet Aurora"></button>
-    </div>
-  </nav>
-
-<script>
-  document.querySelectorAll('.sw').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.sw').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.body.className = 'theme-' + btn.dataset.t;
-    });
-  });
-</script>
 </body>
 </html>
