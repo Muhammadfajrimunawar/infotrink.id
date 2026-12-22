@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Mencegah gambar diindeks / muncul di Google Gambar -->
+  <meta name="robots" content="noimageindex" />
   <title>Jri Munawar - Personal Digital Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -144,6 +146,7 @@
       pointer-events: none;
     }
 
+    /* Aura Cahaya Lembut (Bukan Garis/Lingkaran) */
     .splash-aura {
       position: absolute;
       width: 68cqw;
@@ -171,6 +174,7 @@
         logoFloat 3.4s ease-in-out 1.25s infinite;
     }
 
+    /* Efek Kilauan Cahaya (Shimmer Sweep) Menyapu Logo */
     .logo-stage::after {
       content: '';
       position: absolute;
@@ -193,7 +197,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      mix-blend-mode: multiply;
+      mix-blend-mode: multiply; /* Hilangkan background putih logo */
       filter: drop-shadow(0 12px 24px rgba(0, 102, 255, 0.28));
     }
 
@@ -279,7 +283,7 @@
       max-height: 12cqh;
       object-fit: contain;
       margin-top: 0.8cqh;
-      mix-blend-mode: multiply;
+      mix-blend-mode: multiply; /* Hilangkan background putih logo */
       filter: drop-shadow(0 4px 10px rgba(0, 71, 225, 0.14));
     }
 
@@ -371,7 +375,7 @@
     }
 
     /* ==========================================
-       3. HALAMAN MENU APLIKASI (SVG BUATAN SENDIRI)
+       3. HALAMAN MENU APLIKASI
     ========================================== */
     .apps-page {
       justify-content: flex-start;
@@ -424,17 +428,25 @@
       justify-content: center;
       border-radius: 50%;
       overflow: hidden;
-      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.14);
+      background: #ffffff;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
     }
 
     .app-icon-square {
       border-radius: 3.8cqw;
     }
 
-    .app-icon-box svg {
+    .app-icon-box img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       display: block;
+    }
+
+    /* Untuk ikon yang ada margin putih di pinggir */
+    .app-icon-box.icon-contain img {
+      object-fit: contain;
+      padding: 12%;
     }
 
     .app-label {
@@ -517,6 +529,13 @@
       font-weight: 500;
     }
 
+    /* Cegah drag & seleksi gambar */
+    img {
+      -webkit-user-drag: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
     @media (max-width: 480px) {
       .phone-wrapper {
         height: 96dvh;
@@ -552,6 +571,7 @@
               <rect x="1" y="1.5" width="22" height="11" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
               <rect id="batteryLevel" x="3" y="3.5" width="18" height="7" rx="1.2" fill="currentColor"/>
               <path d="M25 5v4a1.5 1.5 0 0 0 0-4z" fill="currentColor"/>
+              <!-- Ikon Petir Saat Di-Charge -->
               <path id="chargingBolt" d="M13 3L9 7.8h2.8L10.8 11l4.2-4.8h-2.8L13 3z" fill="#16a34a" style="display:none;"/>
             </svg>
           </div>
@@ -562,7 +582,7 @@
       <section class="splash-screen" id="splashScreen">
         <div class="splash-aura"></div>
         <div class="logo-stage">
-          <img class="jri-logo-img" src="logo-jri.png" alt="Logo JRI" />
+          <img class="jri-logo-img" src="Jri munawar_20261222_203340_0000.png" alt="Logo JRI" draggable="false" oncontextmenu="return false;" />
         </div>
         <h2 class="welcome-text">Selamat Datang</h2>
       </section>
@@ -572,30 +592,31 @@
 
         <!-- 2. HALAMAN UTAMA -->
         <section class="page-section" id="homePage">
-          <img class="brand-top-logo" src="logo-wni.png" alt="Logo WNI" />
+          <img class="brand-top-logo" src="Jri munawar_20261222_202327_0000.png" alt="Logo WNI" draggable="false" oncontextmenu="return false;" />
 
           <h1 class="profile-name">Jri munawar</h1>
           <p class="profile-subtitle">Personal Digital Dashboard</p>
 
           <!-- Kolase 5 Foto Polaroid -->
           <div class="polaroid-stage">
-            <div class="polaroid p-1" onclick="openModal('foto1.jpg')">
-              <img src="foto1.jpg" alt="Foto Jri Jas Hitam" />
+            <div class="polaroid p-1" onclick="openModal('Jri munawar_20261222_201806_0000.png')">
+              <img src="Jri munawar_20261222_201806_0000.png" alt="Foto Jri 1" draggable="false" oncontextmenu="return false;" />
             </div>
-            <div class="polaroid p-2" onclick="openModal('foto2.jpg')">
-              <img src="foto2.jpg" alt="Foto Jri Outdoor" />
+            <div class="polaroid p-2" onclick="openModal('Jri munawar_20261222_201753_0000.png')">
+              <img src="Jri munawar_20261222_201753_0000.png" alt="Foto Jri 2" draggable="false" oncontextmenu="return false;" />
             </div>
-            <div class="polaroid p-3" onclick="openModal('foto3.jpg')">
-              <img src="foto3.jpg" alt="Foto Jri Kantor" />
+            <div class="polaroid p-3" onclick="openModal('IMG-20261222-WA0009.jpg')">
+              <img src="IMG-20261222-WA0009.jpg" alt="Foto Jri 3" draggable="false" oncontextmenu="return false;" />
             </div>
             <div class="polaroid p-4" onclick="openModal('foto4.jpg')">
-              <img src="foto4.jpg" alt="Foto Jri Laptop" />
+              <img src="foto4.jpg" alt="Foto Jri 4" draggable="false" oncontextmenu="return false;" />
             </div>
-            <div class="polaroid p-5" onclick="openModal('foto5.jpg')">
-              <img src="foto5.jpg" alt="Foto Jri Jas Navy" />
+            <div class="polaroid p-5" onclick="openModal('IMG-20261222-WA0005.jpg')">
+              <img src="IMG-20261222-WA0005.jpg" alt="Foto Jri 5" draggable="false" oncontextmenu="return false;" />
             </div>
           </div>
 
+          <!-- Tombol/Petunjuk Scroll ke Bawah -->
           <div class="scroll-hint" onclick="scrollToApps()">
             <span>Scroll ke bawah</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -604,28 +625,22 @@
           </div>
         </section>
 
-        <!-- 3. HALAMAN MENU APLIKASI (100% LOGO SVG BUATAN SENDIRI) -->
+        <!-- 3. HALAMAN MENU APLIKASI / SOSMED -->
         <section class="page-section apps-page" id="appsPage">
           <div class="apps-container">
 
             <!-- Baris 1: YouTube & Infotrink -->
             <div class="apps-row apps-row-top">
               <a href="https://youtube.com" target="_blank" rel="noopener" class="app-item">
-                <div class="app-icon-box" style="background:#ffffff;">
-                  <svg viewBox="0 0 64 64">
-                    <rect x="11" y="18" width="42" height="28" rx="9" fill="#FF0000"/>
-                    <polygon points="28,24 28,40 42,32" fill="#FFFFFF"/>
-                  </svg>
+                <div class="app-icon-box icon-contain">
+                  <img src="Jri munawar_20261222_204130_0000.png" alt="YouTube" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">YouTube</span>
               </a>
 
-              <a href="https://infotrink.online" target="_blank" rel="noopener" class="app-item">
-                <div class="app-icon-box" style="background:linear-gradient(135deg,#0047e1,#0088ff);">
-                  <svg viewBox="0 0 64 64">
-                    <circle cx="32" cy="32" r="21" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-dasharray="98 24"/>
-                    <path d="M22 39V25l10 10 10-10v14" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
+              <a href="#" target="_blank" rel="noopener" class="app-item">
+                <div class="app-icon-box">
+                  <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Infotrink" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">Infotrink</span>
               </a>
@@ -634,30 +649,22 @@
             <!-- Baris 2: TikTok, Facebook, Discord -->
             <div class="apps-row">
               <a href="https://tiktok.com" target="_blank" rel="noopener" class="app-item">
-                <div class="app-icon-box" style="background:#09090b;">
-                  <svg viewBox="0 0 64 64">
-                    <path d="M37 15v22.5a8.5 8.5 0 1 1-6.5-8.2v6a3.2 3.2 0 1 0 2.2 3V15h5.2c.8 4.6 4.4 8 9 8.5v5.5a14 14 0 0 1-9-3.3z" fill="#25F4EE" transform="translate(-1.5,-1.5)"/>
-                    <path d="M37 15v22.5a8.5 8.5 0 1 1-6.5-8.2v6a3.2 3.2 0 1 0 2.2 3V15h5.2c.8 4.6 4.4 8 9 8.5v5.5a14 14 0 0 1-9-3.3z" fill="#FE2C55" transform="translate(1.5,1.5)"/>
-                    <path d="M37 15v22.5a8.5 8.5 0 1 1-6.5-8.2v6a3.2 3.2 0 1 0 2.2 3V15h5.2c.8 4.6 4.4 8 9 8.5v5.5a14 14 0 0 1-9-3.3z" fill="#FFFFFF"/>
-                  </svg>
+                <div class="app-icon-box">
+                  <img src="Jri munawar_20261222_204057_0000.png" alt="TikTok" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">TikTok</span>
               </a>
 
               <a href="https://facebook.com" target="_blank" rel="noopener" class="app-item">
-                <div class="app-icon-box" style="background:#1877F2;">
-                  <svg viewBox="0 0 64 64">
-                    <path d="M36.5 53V35.2h6l.9-6.9h-6.9v-4.4c0-2 .6-3.4 3.5-3.4h3.7v-6.2c-.6-.1-2.8-.3-5.4-.3-5.3 0-9 3.3-9 9.2v5.1h-6v6.9h6V53h7.2z" fill="#FFFFFF"/>
-                  </svg>
+                <div class="app-icon-box">
+                  <img src="Jri munawar_20261222_204106_0000.png" alt="Facebook" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">Facebook</span>
               </a>
 
               <a href="https://discord.com" target="_blank" rel="noopener" class="app-item">
-                <div class="app-icon-box" style="background:#5865F2;">
-                  <svg viewBox="0 0 64 64">
-                    <path d="M45.8 22.2a28 28 0 0 0-6.9-2.1l-1 2a25.8 25.8 0 0 0-11.8 0l-1-2a28 28 0 0 0-6.9 2.1c-4.4 6.5-5.6 12.8-5 19a28.6 28.6 0 0 0 8.6 4.4l1.8-3a18 18 0 0 1-2.9-1.4l.7-.5a20.6 20.6 0 0 0 17.2 0l.7.5a18 18 0 0 1-2.9 1.4l1.8 3a28.6 28.6 0 0 0 8.6-4.4c.7-7.2-1.1-13.5-5-19zM26.5 37.2c-1.8 0-3.2-1.6-3.2-3.6s1.4-3.6 3.2-3.6 3.2 1.6 3.2 3.6-1.4 3.6-3.2 3.6zm11 0c-1.8 0-3.2-1.6-3.2-3.6s1.4-3.6 3.2-3.6 3.2 1.6 3.2 3.6-1.4 3.6-3.2 3.6z" fill="#FFFFFF"/>
-                  </svg>
+                <div class="app-icon-box">
+                  <img src="Jri munawar_20261222_204114_0000.png" alt="Discord" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">Discord</span>
               </a>
@@ -666,31 +673,22 @@
             <!-- Baris 3: WhatsApp, WeChat, Instagram -->
             <div class="apps-row">
               <a href="https://whatsapp.com" target="_blank" rel="noopener" class="app-item">
-                <div class="app-icon-box app-icon-square" style="background:linear-gradient(160deg,#2df578,#16b853);">
-                  <svg viewBox="0 0 64 64">
-                    <path d="M32 13.5a17.5 17.5 0 0 0-15.1 26.3L14.5 49l9.5-2.5A17.5 17.5 0 1 0 32 13.5zm0 31.8a14.2 14.2 0 0 1-7.2-2l-.5-.3-5.6 1.5 1.5-5.4-.3-.5a14.3 14.3 0 1 1 17.2 7.3zm7.8-10.7c-.4-.2-2.5-1.2-2.9-1.4s-.7-.2-1 .2-1.1 1.4-1.4 1.7-.5.3-.9.1a11.7 11.7 0 0 1-5.8-5.1c-.4-.8.4-.7 1.2-2.3.1-.3.1-.5 0-.7s-.9-2.3-1.3-3.1c-.3-.8-.7-.7-1-.7h-.8c-.3 0-.8.1-1.2.5s-1.5 1.5-1.5 3.6 1.5 4.2 1.7 4.5c.2.3 3.1 4.8 7.5 6.7 4.4 1.9 4.4 1.2 5.2 1.1.8-.1 2.5-1 2.9-2s.4-1.8.2-2-.3-.3-.7-.5z" fill="#FFFFFF"/>
-                  </svg>
+                <div class="app-icon-box app-icon-square">
+                  <img src="Jri munawar_20261222_204032_0000.png" alt="WhatsApp" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">WhatsApp</span>
               </a>
 
               <a href="https://wechat.com" target="_blank" rel="noopener" class="app-item">
-                <div class="app-icon-box app-icon-square" style="background:#07C160;">
-                  <svg viewBox="0 0 64 64">
-                    <path d="M27.5 17.5C19.6 17.5 13 22.8 13 29.4c0 3.7 2 7.1 5.3 9.3l-1.3 4.1 4.6-2.3c1.8.5 3.8.8 5.9.8 7.9 0 14.5-5.3 14.5-11.9S35.4 17.5 27.5 17.5zm-4.7 9.7a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8zm9.4 0a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8z" fill="#FFFFFF"/>
-                    <path d="M41.2 29.2c-6.5 0-11.8 4.4-11.8 9.8s5.3 9.8 11.8 9.8c1.6 0 3.2-.3 4.7-.8l3.8 1.9-1.1-3.3c2.7-1.8 4.4-4.6 4.4-7.6 0-5.4-5.3-9.8-11.8-9.8zm-3.9 8a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm7.8 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="#FFFFFF" stroke="#07C160" stroke-width="1.3"/>
-                  </svg>
+                <div class="app-icon-box app-icon-square">
+                  <img src="Jri munawar_20261222_204041_0000.png" alt="WeChat" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">WeChat</span>
               </a>
 
               <a href="https://instagram.com" target="_blank" rel="noopener" class="app-item">
-                <div class="app-icon-box app-icon-square" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);">
-                  <svg viewBox="0 0 64 64">
-                    <rect x="16" y="16" width="32" height="32" rx="9" fill="none" stroke="#FFFFFF" stroke-width="3.8"/>
-                    <circle cx="32" cy="32" r="7.8" fill="none" stroke="#FFFFFF" stroke-width="3.8"/>
-                    <circle cx="42" cy="22" r="2.3" fill="#FFFFFF"/>
-                  </svg>
+                <div class="app-icon-box app-icon-square">
+                  <img src="Jri munawar_20261222_204049_0000.png" alt="Instagram" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">Instagram</span>
               </a>
@@ -699,33 +697,22 @@
             <!-- Baris 4: Threads, X, Gmail -->
             <div class="apps-row">
               <a href="https://threads.net" target="_blank" rel="noopener" class="app-item">
-                <div class="app-icon-box" style="background:#09090b;">
-                  <svg viewBox="0 0 64 64" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round">
-                    <path d="M39.5 29.5c-.5-5.5-3.7-8.6-8.4-8.6-5.2 0-8.7 4-8.7 10.2 0 6.5 3.9 10.8 9.8 10.8 4.4 0 7.5-2.1 8.8-5.7"/>
-                    <path d="M32.5 36.3c-2.8 0-4.7-1.6-4.7-4 0-2.5 1.9-4 4.9-4 3.1 0 5.7 1.6 6.9 4.4 1.5-6.8-1.5-15.2-8.8-15.2-8 0-13.4 6-13.4 14.8 0 9.1 5.7 14.9 14.4 14.9 6.8 0 11.7-3.3 13.5-9"/>
-                  </svg>
+                <div class="app-icon-box">
+                  <img src="Jri munawar_20261222_204003_0000.png" alt="Threads" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">Threads</span>
               </a>
 
               <a href="https://x.com" target="_blank" rel="noopener" class="app-item">
-                <div class="app-icon-box" style="background:#09090b;">
-                  <svg viewBox="0 0 64 64">
-                    <path d="M36.2 29.4L48.5 15h-2.9L34.8 27.5 26.2 15H16.3l13 18.9L16.3 49h3l11.3-13.2L39.7 49h9.9L36.2 29.4zm-4 4.7l-1.3-1.9L20.5 17.3h4.5l8.5 12.1 1.3 1.9 11.1 15.8h-4.5l-9.2-13z" fill="#FFFFFF"/>
-                  </svg>
+                <div class="app-icon-box">
+                  <img src="Jri munawar_20261222_204012_0000.png" alt="X" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">X</span>
               </a>
 
               <a href="mailto:jrimunawar@gmail.com" class="app-item">
-                <div class="app-icon-box" style="background:#ffffff;">
-                  <svg viewBox="0 0 64 64">
-                    <path d="M15 45h6.5V30.5L15 25.5V45z" fill="#4285F4"/>
-                    <path d="M42.5 45H49V25.5l-6.5 5V45z" fill="#34A853"/>
-                    <path d="M42.5 20v10.5l6.5-5v-2.6c0-3.2-3.7-5-6.2-3.1l-.3.2z" fill="#FBBC05"/>
-                    <path d="M21.5 30.5V20L32 27.8 42.5 20v10.5L32 38.3l-10.5-7.8z" fill="#EA4335"/>
-                    <path d="M15 22.9v2.6l6.5 5V20l-.3-.2c-2.6-1.9-6.2-.1-6.2 3.1z" fill="#C5221F"/>
-                  </svg>
+                <div class="app-icon-box icon-contain">
+                  <img src="Jri munawar_20261222_204022_0000.png" alt="Gmail" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">Gmail</span>
               </a>
@@ -746,7 +733,7 @@
       <!-- Modal Perbesar Foto Polaroid -->
       <div class="photo-modal" id="photoModal" onclick="closeModal()">
         <div class="photo-modal-card" onclick="event.stopPropagation()">
-          <img id="modalImg" src="" alt="Preview Foto" />
+          <img id="modalImg" src="" alt="Preview Foto" draggable="false" oncontextmenu="return false;" />
         </div>
         <span class="modal-close-text">Ketuk area gelap untuk menutup</span>
       </div>
@@ -790,14 +777,15 @@
         batteryLevel.setAttribute('width', currentWidth);
         batteryPercent.textContent = `${level}%`;
 
+        // Warna indikator baterai dinamis
         if (battery.charging) {
-          batteryLevel.setAttribute('fill', '#16a34a');
+          batteryLevel.setAttribute('fill', '#16a34a'); // Hijau saat charging
           chargingBolt.style.display = 'block';
         } else if (level <= 20) {
-          batteryLevel.setAttribute('fill', '#dc2626');
+          batteryLevel.setAttribute('fill', '#dc2626'); // Merah saat lemah
           chargingBolt.style.display = 'none';
         } else {
-          batteryLevel.setAttribute('fill', 'currentColor');
+          batteryLevel.setAttribute('fill', 'currentColor'); // Normal
           chargingBolt.style.display = 'none';
         }
       }
