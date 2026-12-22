@@ -42,7 +42,6 @@
     ========================================== */
     .phone-wrapper {
       position: relative;
-      /* Mengisi layar semaksimal mungkin dengan rasio HP 9:19 */
       height: min(96dvh, calc(96vw * 19 / 9));
       width: calc(min(96dvh, calc(96vw * 19 / 9)) * 9 / 19);
       max-width: 96vw;
@@ -450,6 +449,30 @@
 
     .scroll-top-hint:hover { background: rgba(255, 255, 255, 0.92); }
 
+    /* Toast Notifikasi Salin Nomor */
+    .copy-toast {
+      position: absolute;
+      bottom: 7.5cqh;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      padding: 1.1cqh 4cqw;
+      border-radius: 999px;
+      font-size: 2.9cqw;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     /* ==========================================
        MODAL ZOOM FOTO
     ========================================== */
@@ -602,14 +625,14 @@
         <section class="page-section apps-page" id="appsPage">
           <div class="apps-container">
             <div class="apps-row apps-row-top">
-              <a href="https://youtube.com" target="_blank" rel="noopener" class="app-item">
+              <a href="https://youtube.com/@jrimunawar.028?si=OMTflp90m62YMIId" target="_blank" rel="noopener noreferrer" class="app-item">
                 <div class="app-icon-box icon-contain">
                   <img src="Jri munawar_20261222_204130_0000.png" alt="YouTube" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">YouTube</span>
               </a>
 
-              <a href="#" target="_blank" rel="noopener" class="app-item">
+              <a href="https://www.infotrink.id" target="_blank" rel="noopener noreferrer" class="app-item">
                 <div class="app-icon-box app-icon-raw">
                   <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Infotrink" draggable="false" oncontextmenu="return false;" />
                 </div>
@@ -618,21 +641,21 @@
             </div>
 
             <div class="apps-row">
-              <a href="https://tiktok.com" target="_blank" rel="noopener" class="app-item">
+              <a href="https://www.tiktok.com/@jrimunawar028" target="_blank" rel="noopener noreferrer" class="app-item">
                 <div class="app-icon-box">
                   <img src="Jri munawar_20261222_204057_0000.png" alt="TikTok" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">TikTok</span>
               </a>
 
-              <a href="https://facebook.com" target="_blank" rel="noopener" class="app-item">
+              <a href="https://www.facebook.com/share/1KnATy7bmo/" target="_blank" rel="noopener noreferrer" class="app-item">
                 <div class="app-icon-box">
                   <img src="Jri munawar_20261222_204106_0000.png" alt="Facebook" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">Facebook</span>
               </a>
 
-              <a href="https://discord.com" target="_blank" rel="noopener" class="app-item">
+              <a href="https://discord.gg/d59ZJfNJ" target="_blank" rel="noopener noreferrer" class="app-item">
                 <div class="app-icon-box">
                   <img src="Jri munawar_20261222_204114_0000.png" alt="Discord" draggable="false" oncontextmenu="return false;" />
                 </div>
@@ -641,21 +664,21 @@
             </div>
 
             <div class="apps-row">
-              <a href="https://whatsapp.com" target="_blank" rel="noopener" class="app-item">
+              <a href="https://wa.me/6288994683783" target="_blank" rel="noopener noreferrer" class="app-item">
                 <div class="app-icon-box app-icon-square">
                   <img src="Jri munawar_20261222_204032_0000.png" alt="WhatsApp" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">WhatsApp</span>
               </a>
 
-              <a href="https://wechat.com" target="_blank" rel="noopener" class="app-item">
+              <a href="https://www.wechat.com/" target="_blank" rel="noopener noreferrer" class="app-item" onclick="copyNumberToast('088994683783', 'WeChat')">
                 <div class="app-icon-box app-icon-square">
                   <img src="Jri munawar_20261222_204041_0000.png" alt="WeChat" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">WeChat</span>
               </a>
 
-              <a href="https://instagram.com" target="_blank" rel="noopener" class="app-item">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="app-item">
                 <div class="app-icon-box app-icon-square">
                   <img src="Jri munawar_20261222_204049_0000.png" alt="Instagram" draggable="false" oncontextmenu="return false;" />
                 </div>
@@ -664,21 +687,21 @@
             </div>
 
             <div class="apps-row">
-              <a href="https://threads.net" target="_blank" rel="noopener" class="app-item">
+              <a href="https://www.threads.com/@jri_munawar" target="_blank" rel="noopener noreferrer" class="app-item">
                 <div class="app-icon-box">
                   <img src="Jri munawar_20261222_204003_0000.png" alt="Threads" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">Threads</span>
               </a>
 
-              <a href="https://x.com" target="_blank" rel="noopener" class="app-item">
+              <a href="https://x.com/Jri_munawar" target="_blank" rel="noopener noreferrer" class="app-item">
                 <div class="app-icon-box">
                   <img src="Jri munawar_20261222_204012_0000.png" alt="X" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">X</span>
               </a>
 
-              <a href="mailto:jrimunawar@gmail.com" class="app-item">
+              <a href="mailto:muhfajrimunawar@gmail.com" class="app-item">
                 <div class="app-icon-box icon-contain">
                   <img src="Jri munawar_20261222_204022_0000.png" alt="Gmail" draggable="false" oncontextmenu="return false;" />
                 </div>
@@ -697,6 +720,9 @@
 
       </div>
 
+      <!-- Toast Salin -->
+      <div class="copy-toast" id="copyToast"></div>
+
       <!-- Modal Perbesar Foto Polaroid -->
       <div class="photo-modal" id="photoModal" onclick="closeModal()">
         <div class="photo-modal-card" onclick="event.stopPropagation()">
@@ -712,6 +738,7 @@
     let splashDismissed = false;
     let hideTimeoutId = null;
     let typingIntervalId = null;
+    let toastTimeoutId = null;
 
     function dismissSplash() {
       if (splashDismissed) return;
@@ -796,6 +823,20 @@
           batteryPercent.textContent = '100%';
         });
       }
+    }
+
+    function copyNumberToast(number, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(number).catch(() => {});
+      }
+      const toast = document.getElementById('copyToast');
+      if (!toast) return;
+      toast.textContent = `Nomor ${label} (${number}) disalin`;
+      toast.classList.add('show');
+      clearTimeout(toastTimeoutId);
+      toastTimeoutId = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
     }
 
     function scrollToApps() {
