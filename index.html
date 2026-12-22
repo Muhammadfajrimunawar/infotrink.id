@@ -273,17 +273,20 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 6.2cqh 4.5cqw 3cqh;
+      padding: 5.8cqh 3.5cqw 3cqh;
     }
 
     /* ==========================================
        2. HALAMAN UTAMA
     ========================================== */
     .brand-top-logo {
-      width: 82cqw;
-      max-height: 13.5cqh;
+      width: 94cqw;
+      max-width: 420px;
+      height: auto;
+      max-height: 18.5cqh;
+      flex-shrink: 0;
       object-fit: contain;
-      margin-top: 0.4cqh;
+      margin-top: 0.2cqh;
       background: transparent !important;
       mix-blend-mode: normal;
       box-shadow: none !important;
@@ -291,21 +294,25 @@
     }
 
     .profile-name {
-      margin-top: 1cqh;
+      margin-top: 0.35cqh;
+      padding-bottom: 0.15cqh;
+      flex-shrink: 0;
       font-size: 8.2cqw;
       font-weight: 800;
       color: var(--text-dark);
       letter-spacing: -0.02em;
       text-align: center;
-      line-height: 1.1;
+      line-height: 1.02;
     }
 
     .profile-subtitle {
-      margin-top: 0.6cqh;
-      font-size: 3.7cqw;
+      margin-top: 0.3cqh;
+      flex-shrink: 0;
+      font-size: 3.6cqw;
       font-weight: 600;
       color: var(--text-muted);
       text-align: center;
+      line-height: 1.15;
     }
 
     /* Kolase Foto Polaroid */
@@ -313,7 +320,8 @@
       position: relative;
       width: 100%;
       flex: 1;
-      margin-top: 0.8cqh;
+      min-height: 0;
+      margin-top: 0.4cqh;
     }
 
     .polaroid {
@@ -340,19 +348,19 @@
       background: #e2e8f0;
     }
 
-    .p-1 { width: 44cqw; top: 1.2cqh; left: 3cqw; transform: rotate(-6deg); z-index: 3; }
+    .p-1 { width: 42cqw; top: 2cqh; left: 3cqw; transform: rotate(-6deg); z-index: 3; }
     .p-1:hover { transform: rotate(-2deg) scale(1.06); }
 
-    .p-2 { width: 40cqw; top: 12.2cqh; right: 1cqw; transform: rotate(22deg); z-index: 4; }
+    .p-2 { width: 39cqw; top: 11.5cqh; right: 1cqw; transform: rotate(22deg); z-index: 4; }
     .p-2:hover { transform: rotate(10deg) scale(1.06); }
 
-    .p-3 { width: 34cqw; top: 29.8cqh; left: 2cqw; transform: rotate(-6deg); z-index: 3; }
+    .p-3 { width: 33cqw; top: 27.5cqh; left: 2cqw; transform: rotate(-6deg); z-index: 3; }
     .p-3:hover { transform: rotate(-1deg) scale(1.07); }
 
-    .p-4 { width: 31cqw; top: 37.8cqh; right: 3cqw; transform: rotate(11deg); z-index: 3; }
+    .p-4 { width: 30cqw; top: 34.5cqh; right: 3cqw; transform: rotate(11deg); z-index: 3; }
     .p-4:hover { transform: rotate(4deg) scale(1.07); }
 
-    .p-5 { width: 21cqw; top: 46.8cqh; left: 23cqw; padding: 1.2cqw 1.2cqw 2.4cqw; transform: rotate(-18deg); z-index: 5; }
+    .p-5 { width: 20.5cqw; top: 43cqh; left: 23cqw; padding: 1.2cqw 1.2cqw 2.4cqw; transform: rotate(-18deg); z-index: 5; }
     .p-5:hover { transform: rotate(-4deg) scale(1.12); }
 
     .scroll-hint {
@@ -593,6 +601,7 @@
           <div class="logo-stage">
             <img class="jri-logo-img" src="2174.png" alt="Logo JRI" draggable="false" oncontextmenu="return false;" />
           </div>
+        </div>
         <h2 class="welcome-text"><span id="typedWelcome"></span><span class="typing-cursor" id="typingCursor"></span></h2>
       </section>
 
