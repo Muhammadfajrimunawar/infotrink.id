@@ -25,7 +25,6 @@
       padding: 32px;
     }
 
-    /* Tata letak utama: 2 kolom bersih tanpa kotak kaca berlebihan */
     .layout {
       width: 100%;
       max-width: 960px;
@@ -35,7 +34,6 @@
       align-items: center;
     }
 
-    /* Bingkai foto profil (rasio portrait 3:4) */
     .photo-frame {
       width: 100%;
       aspect-ratio: 3 / 4;
@@ -43,9 +41,6 @@
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background-color: rgba(15, 23, 38, 0.75);
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .photo-frame img {
@@ -56,12 +51,10 @@
       display: block;
     }
 
-    /* Ruang kanan sengaja dibiarkan kosong dulu untuk langkah berikutnya */
     .content-space {
       min-height: 200px;
     }
 
-    /* Tampilan HP: foto di atas, ruang teks di bawah */
     @media (max-width: 768px) {
       body {
         padding: 24px;
@@ -87,8 +80,7 @@
 <body>
   <main class="layout">
     <div class="photo-frame">
-      <!-- Ganti "foto.jpg" dengan nama file foto kamu nanti -->
-      <!-- <img src="foto.jpg" alt=""> -->
+      <img src="IMG-20261222-WA0002.jpg" alt="Foto Profil">
     </div>
 
     <div class="content-space"></div>
