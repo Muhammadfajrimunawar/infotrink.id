@@ -399,6 +399,10 @@
       gap: 1cqh;
       text-decoration: none;
       color: var(--text-dark);
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -463,7 +467,7 @@
       bottom: 7.5cqh;
       left: 50%;
       transform: translateX(-50%) translateY(10px);
-      z-index: 50;
+      z-index: 60;
       background: rgba(15, 23, 42, 0.92);
       color: #ffffff;
       padding: 1.1cqh 4cqw;
@@ -526,6 +530,228 @@
       color: #e2e8f0;
       font-size: 3.2cqw;
       font-weight: 500;
+    }
+
+    /* ==========================================
+       MODAL WECHAT QR & NOMOR TELEPON
+    ========================================== */
+    .wechat-modal {
+      position: absolute;
+      inset: 0;
+      z-index: 45;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5.5cqw;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wechat-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .wechat-card {
+      width: 100%;
+      max-width: 86cqw;
+      background: #ffffff;
+      border-radius: 5.5cqw;
+      padding: 5cqw 5cqw 4.5cqw;
+      box-shadow:
+        0 24px 55px rgba(15, 23, 42, 0.38),
+        0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+      transform: scale(0.9) translateY(14px);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.2cqh;
+      position: relative;
+    }
+
+    .wechat-modal.open .wechat-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .wechat-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wechat-brand {
+      display: flex;
+      align-items: center;
+      gap: 2.2cqw;
+    }
+
+    .wechat-brand-icon {
+      width: 8.5cqw;
+      height: 8.5cqw;
+      border-radius: 2.2cqw;
+      overflow: hidden;
+      background: #fff7ed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.18);
+    }
+
+    .wechat-brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .wechat-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2cqh;
+    }
+
+    .wechat-title {
+      font-size: 4.1cqw;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+
+    .wechat-subtitle {
+      font-size: 2.7cqw;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .wechat-close-btn {
+      width: 7.5cqw;
+      height: 7.5cqw;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .wechat-close-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .wechat-close-btn:active {
+      transform: scale(0.9);
+    }
+
+    .wechat-qr-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 58cqw;
+      background: #ffffff;
+      padding: 2.5cqw;
+      border-radius: 4cqw;
+      border: 1.5px solid #fed7aa;
+      box-shadow: 0 8px 24px rgba(234, 88, 12, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wechat-qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 2cqw;
+      display: block;
+    }
+
+    .wechat-phone-box {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 3.4cqw;
+      padding: 2.6cqw 3.2cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2cqw;
+    }
+
+    .wechat-phone-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25cqh;
+      min-width: 0;
+    }
+
+    .wechat-phone-label {
+      font-size: 2.4cqw;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .wechat-phone-number {
+      font-size: 4cqw;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wechat-copy-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 1.2cqw;
+      background: #ea580c;
+      color: #ffffff;
+      border: none;
+      border-radius: 2.6cqw;
+      padding: 2cqw 3.2cqw;
+      font-family: inherit;
+      font-size: 2.9cqw;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+      transition: background 0.2s, transform 0.18s;
+    }
+
+    .wechat-copy-btn:hover {
+      background: #c2410c;
+    }
+
+    .wechat-copy-btn:active {
+      transform: scale(0.94);
+    }
+
+    .wechat-copy-btn svg {
+      width: 3.2cqw;
+      height: 3.2cqw;
+    }
+
+    .wechat-open-link {
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      font-size: 2.9cqw;
+      font-weight: 600;
+      color: #ea580c;
+      padding: 1.2cqw 0 0.2cqw;
+      transition: opacity 0.2s;
+    }
+
+    .wechat-open-link:hover {
+      opacity: 0.75;
     }
 
     img {
@@ -687,12 +913,12 @@
                 <span class="app-label">WhatsApp</span>
               </a>
 
-              <a href="https://www.wechat.com/" target="_blank" rel="noopener noreferrer" class="app-item" onclick="copyNumberToast('088994683783', 'WeChat')">
+              <button type="button" class="app-item" onclick="openWechatModal()">
                 <div class="app-icon-box app-icon-square">
                   <img src="Jri munawar_20261222_204041_0000.png" alt="WeChat" draggable="false" oncontextmenu="return false;" />
                 </div>
                 <span class="app-label">WeChat</span>
-              </a>
+              </button>
 
               <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="app-item">
                 <div class="app-icon-box app-icon-square">
@@ -738,6 +964,51 @@
 
       <!-- Toast Salin -->
       <div class="copy-toast" id="copyToast"></div>
+
+      <!-- Modal WeChat QR Code & Nomor Telepon -->
+      <div class="wechat-modal" id="wechatModal" onclick="closeWechatModal()">
+        <div class="wechat-card" onclick="event.stopPropagation()">
+          <div class="wechat-header">
+            <div class="wechat-brand">
+              <div class="wechat-brand-icon">
+                <img src="Jri munawar_20261222_204041_0000.png" alt="WeChat" draggable="false" oncontextmenu="return false;" />
+              </div>
+              <div class="wechat-title-group">
+                <span class="wechat-title">WeChat</span>
+                <span class="wechat-subtitle">Scan QR untuk menambahkan</span>
+              </div>
+            </div>
+            <button type="button" class="wechat-close-btn" onclick="closeWechatModal()" aria-label="Tutup">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="wechat-qr-frame">
+            <img src="2303.jpg" alt="QR Code WeChat" draggable="false" oncontextmenu="return false;" />
+          </div>
+
+          <div class="wechat-phone-box">
+            <div class="wechat-phone-info">
+              <span class="wechat-phone-label">Nomor Telepon</span>
+              <span class="wechat-phone-number">88994683783</span>
+            </div>
+            <button type="button" class="wechat-copy-btn" onclick="copyNumberToast('88994683783', 'WeChat')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Salin</span>
+            </button>
+          </div>
+
+          <a href="https://www.wechat.com/" target="_blank" rel="noopener noreferrer" class="wechat-open-link">
+            Buka aplikasi WeChat &rarr;
+          </a>
+        </div>
+      </div>
 
       <!-- Modal Perbesar Foto Polaroid -->
       <div class="photo-modal" id="photoModal" onclick="closeModal()">
@@ -860,6 +1131,14 @@
     }
     function scrollToHome() {
       document.getElementById('homePage').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    const wechatModal = document.getElementById('wechatModal');
+    function openWechatModal() {
+      if (wechatModal) wechatModal.classList.add('open');
+    }
+    function closeWechatModal() {
+      if (wechatModal) wechatModal.classList.remove('open');
     }
 
     const photoModal = document.getElementById('photoModal');
